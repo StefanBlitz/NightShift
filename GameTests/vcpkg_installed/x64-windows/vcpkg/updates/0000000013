@@ -1,0 +1,8 @@
+Package: stb
+Version: 2024-07-29
+Port-Version: 1
+Architecture: x64-windows
+Multi-Arch: same
+Abi: fae6ca4a1781171589ae841dda3c5a0612f47c8bbfecafedfaee8a3863a21cba
+Description: public domain header-only libraries
+Status: install ok installed

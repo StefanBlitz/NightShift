@@ -1,0 +1,9 @@
+Package: gtest
+Version: 1.17.0
+Port-Version: 2
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7df93f6708902f1f51abc2ac626879fc19542b9fbcd3b0eac6b6e9f916e16a4a
+Description: Google Testing and Mocking Framework
+Status: install ok half-installed
