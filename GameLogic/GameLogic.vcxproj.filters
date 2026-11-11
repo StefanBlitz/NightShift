@@ -48,6 +48,9 @@
     <ClInclude Include="Core\Office.h">
       <Filter>Core</Filter>
     </ClInclude>
+    <ClInclude Include="Core\PlaceholderAnimatronicSystem.h">
+      <Filter>Core</Filter>
+    </ClInclude>
     <ClInclude Include="Core\PowerSystem.h">
       <Filter>Core</Filter>
     </ClInclude>
