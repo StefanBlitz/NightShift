@@ -18,6 +18,35 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="API\Enums.h" />
+    <ClInclude Include="API\GameFactory.h" />
+    <ClInclude Include="API\IGame.h" />
+    <ClInclude Include="API\IGameObserver.h" />
+    <ClInclude Include="API\IRandomSource.h" />
+    <ClInclude Include="API\ITimeSource.h" />
+    <ClInclude Include="Core\EventDispatcher.h" />
+    <ClInclude Include="Core\Game.h" />
+    <ClInclude Include="Core\GameConfig.h" />
+    <ClInclude Include="Core\GameStateMachine.h" />
+    <ClInclude Include="Core\IAnimatronicSystem.h" />
+    <ClInclude Include="Core\NightClock.h" />
+    <ClInclude Include="Core\Office.h" />
+    <ClInclude Include="Core\PowerSystem.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="API\test" />
+    <None Include="Core\test" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\EventDispatcher.cpp" />
+    <ClCompile Include="Core\Game.cpp" />
+    <ClCompile Include="Core\GameFactory.cpp" />
+    <ClCompile Include="Core\GameStateMachine.cpp" />
+    <ClCompile Include="Core\NightClock.cpp" />
+    <ClCompile Include="Core\Office.cpp" />
+    <ClCompile Include="Core\PowerSystem.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
