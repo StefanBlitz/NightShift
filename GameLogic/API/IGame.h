@@ -28,21 +28,21 @@ public:
     virtual void update() = 0;
 
     // --- Acțiunile jucătorului ---
-    virtual void toggleDoor(Side side) = 0;
-    virtual void toggleLight(Side side) = 0;
+    virtual void toggleDoor(EOfficeSide side) = 0;
+    virtual void toggleLight(EOfficeSide side) = 0;
     virtual void toggleMonitor() = 0;
-    virtual void selectCamera(CameraId camera) = 0;
+    virtual void selectCamera(ECamera camera) = 0;
 
     // --- Interogări (pentru desenare) ---
-    virtual GameState getState() const = 0;
+    virtual EGameState getState() const = 0;
     virtual int getNight() const = 0;
     virtual int getHour() const = 0;          // 12, 1, ..., 6
     virtual int getPowerPercent() const = 0;  // 0..100
-    virtual bool isDoorClosed(Side side) const = 0;
-    virtual bool isLightOn(Side side) const = 0;
+    virtual bool isDoorClosed(EOfficeSide side) const = 0;
+    virtual bool isLightOn(EOfficeSide side) const = 0;
     virtual bool isMonitorOpen() const = 0;
-    virtual CameraId getSelectedCamera() const = 0;
-    virtual Room getAnimatronicRoom(AnimatronicId animatronic) const = 0;
+    virtual ECamera getSelectedCamera() const = 0;
+    virtual ERoom getAnimatronicRoom(EAnimatronicType animatronic) const = 0;
 };
 
 } // namespace nightshift

@@ -9,13 +9,12 @@ namespace nightshift {
 // Se șterge când Vlad adaugă implementarea reală (vezi GameFactory.cpp).
 class PlaceholderAnimatronicSystem : public IAnimatronicSystem {
 public:
-    void reset(int) override {}
-    void update(double, const OfficeSnapshot&) override {}
+    void startNight(int) override {}
+    void update(double, int) override {}
     void onPowerOutage() override {}
-    bool hasAttacked() const override { return false; }
-    AnimatronicId getAttacker() const override { return AnimatronicId::Freddy; }
-    Room getRoom(AnimatronicId animatronic) const override {
-        return animatronic == AnimatronicId::Foxy ? Room::PirateCove : Room::ShowStage;
+    std::optional<EAnimatronicType> getAttack() const override { return std::nullopt; }
+    ERoom getRoom(EAnimatronicType animatronic) const override {
+        return animatronic == EAnimatronicType::Foxy ? ERoom::PirateCove : ERoom::ShowStage;
     }
 };
 

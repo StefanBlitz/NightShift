@@ -6,7 +6,7 @@
 namespace nightshift {
 
 // Stările jocului (mașina de stări din Core/GameStateMachine).
-enum class GameState {
+enum class EGameState {
     MainMenu,
     Playing,
     Paused,
@@ -15,13 +15,13 @@ enum class GameState {
 };
 
 // Partea biroului: pentru uși și lumini.
-enum class Side {
+enum class EOfficeSide {
     Left,
     Right
 };
 
 // Încăperile clădirii. Harta (legăturile dintre ele) o face Vlad.
-enum class Room {
+enum class ERoom {
     ShowStage,
     DiningArea,
     PirateCove,
@@ -39,7 +39,7 @@ enum class Room {
 };
 
 // Camerele de supraveghere afișate pe monitor.
-enum class CameraId {
+enum class ECamera {
     Cam1A, // Show Stage
     Cam1B, // Dining Area
     Cam1C, // Pirate Cove
@@ -54,7 +54,7 @@ enum class CameraId {
 };
 
 // Animatronicii.
-enum class AnimatronicId {
+enum class EAnimatronicType {
     Freddy,
     Bonnie,
     Chica,

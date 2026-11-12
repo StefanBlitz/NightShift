@@ -3,7 +3,7 @@
 #include <memory>
 
 #include "IGame.h"
-#include "IRandomSource.h"
+#include "IRandomGenerator.h"
 #include "ITimeSource.h"
 
 namespace nightshift {
@@ -11,6 +11,6 @@ namespace nightshift {
 // Singura funcție prin care exteriorul obține un joc.
 // Implementarea este în Core/GameFactory.cpp.
 std::unique_ptr<IGame> createGame(std::shared_ptr<ITimeSource> timeSource,
-                                  std::shared_ptr<IRandomSource> randomSource);
+                                  std::shared_ptr<IRandomGenerator> randomGenerator);
 
 } // namespace nightshift

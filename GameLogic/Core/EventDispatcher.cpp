@@ -24,4 +24,8 @@ std::size_t EventDispatcher::getObserverCount() const {
     return m_observers.size();
 }
 
+void EventDispatcher::notifyAnimatronicMoved(EAnimatronicType animatronic, ERoom from, ERoom to) {
+    notify(&IGameObserver::onAnimatronicMoved, animatronic, from, to);
+}
+
 } // namespace nightshift

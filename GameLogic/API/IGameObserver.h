@@ -11,16 +11,16 @@ class IGameObserver {
 public:
     virtual ~IGameObserver() = default;
 
-    virtual void onGameStateChanged(GameState newState) = 0;
+    virtual void onGameStateChanged(EGameState newState) = 0;
     virtual void onHourChanged(int hour) = 0;               // 12, 1, 2, ..., 6
     virtual void onPowerChanged(int powerPercent) = 0;      // 0..100
-    virtual void onDoorChanged(Side side, bool isClosed) = 0;
-    virtual void onLightChanged(Side side, bool isOn) = 0;
+    virtual void onDoorChanged(EOfficeSide side, bool isClosed) = 0;
+    virtual void onLightChanged(EOfficeSide side, bool isOn) = 0;
     virtual void onMonitorChanged(bool isOpen) = 0;
-    virtual void onCameraChanged(CameraId camera) = 0;
-    virtual void onAnimatronicMoved(AnimatronicId animatronic, Room from, Room to) = 0;
+    virtual void onCameraChanged(ECamera camera) = 0;
+    virtual void onAnimatronicMoved(EAnimatronicType animatronic, ERoom from, ERoom to) = 0;
     virtual void onPowerOutage() = 0;
-    virtual void onJumpscare(AnimatronicId attacker) = 0;
+    virtual void onJumpscare(EAnimatronicType attacker) = 0;
     virtual void onNightWon(int night) = 0;
 };
 

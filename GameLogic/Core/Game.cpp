@@ -7,10 +7,12 @@ namespace nightshift {
 Game::Game(const GameConfig& config,
            std::shared_ptr<ITimeSource> timeSource,
            std::shared_ptr<EventDispatcher> dispatcher,
+           std::shared_ptr<Office> office,
            std::unique_ptr<IAnimatronicSystem> animatronics)
     : m_config(config),
       m_timeSource(std::move(timeSource)),
       m_dispatcher(std::move(dispatcher)),
+      m_office(std::move(office)),
       m_animatronics(std::move(animatronics)),
       m_clock(m_config),
       m_power(m_config) {}
@@ -36,39 +38,39 @@ void Game::continueNight() {
 }
 
 void Game::pause() {
-    changeState(GameState::Paused);
+    changeState(EGameState::Paused);
 }
 
 void Game::resume() {
-    if (m_stateMachine.getState() == GameState::Paused) {
+    if (m_stateMachine.getState() == EGameState::Paused) {
         // Timpul cât a stat pe pauză nu trebuie să conteze.
         m_timeSource->getDeltaSeconds();
-        changeState(GameState::Playing);
+        changeState(EGameState::Playing);
     }
 }
 
 void Game::returnToMenu() {
-    changeState(GameState::MainMenu);
+    changeState(EGameState::MainMenu);
 }
 
 void Game::startNight(int night) {
-    if (!GameStateMachine::canTransition(m_stateMachine.getState(), GameState::Playing) ||
-        m_stateMachine.getState() == GameState::Paused) {
+    if (!GameStateMachine::canTransition(m_stateMachine.getState(), EGameState::Playing) ||
+        m_stateMachine.getState() == EGameState::Paused) {
         return;
     }
     m_currentNight = night;
     m_clock.reset();
     m_power.reset();
-    m_office.reset();
-    m_animatronics->reset(night);
+    m_office->reset();
+    m_animatronics->startNight(night);
     m_timeSource->getDeltaSeconds();  // ignoră timpul petrecut în meniu
 
-    changeState(GameState::Playing);
+    changeState(EGameState::Playing);
     m_dispatcher->notify(&IGameObserver::onHourChanged, m_clock.getDisplayHour());
     m_dispatcher->notify(&IGameObserver::onPowerChanged, m_power.getPercent());
 }
 
-bool Game::changeState(GameState newState) {
+bool Game::changeState(EGameState newState) {
     if (!m_stateMachine.transitionTo(newState)) {
         return false;
     }
@@ -101,11 +103,11 @@ void Game::updateClock(double deltaSeconds) {
 }
 
 void Game::updatePower(double deltaSeconds) {
-    if (m_office.isPowerOut()) {
+    if (m_office->isPowerOut()) {
         return;
     }
     const int percentBefore = m_power.getPercent();
-    m_power.drain(deltaSeconds, m_office.getActiveDeviceCount());
+    m_power.drain(deltaSeconds, m_office->getActiveDeviceCount());
     if (m_power.getPercent() != percentBefore) {
         m_dispatcher->notify(&IGameObserver::onPowerChanged, m_power.getPercent());
     }
@@ -115,14 +117,14 @@ void Game::updatePower(double deltaSeconds) {
 }
 
 void Game::updateAnimatronics(double deltaSeconds) {
-    m_animatronics->update(deltaSeconds, makeSnapshot());
-    if (m_animatronics->hasAttacked()) {
-        loseNight(m_animatronics->getAttacker());
+    m_animatronics->update(deltaSeconds, m_clock.getHoursPassed());
+    if (const auto attacker = m_animatronics->getAttack()) {
+        loseNight(*attacker);
     }
 }
 
 void Game::triggerPowerOutage() {
-    m_office.cutPower();
+    m_office->cutPower();
     m_animatronics->onPowerOutage();
     m_dispatcher->notify(&IGameObserver::onPowerOutage);
 }
@@ -131,63 +133,52 @@ void Game::winNight() {
     m_unlockedNight = std::min(std::max(m_unlockedNight, m_currentNight + 1),
                                m_config.nightCount);
     m_dispatcher->notify(&IGameObserver::onNightWon, m_currentNight);
-    changeState(GameState::NightWon);
+    changeState(EGameState::NightWon);
 }
 
-void Game::loseNight(AnimatronicId attacker) {
+void Game::loseNight(EAnimatronicType attacker) {
     m_dispatcher->notify(&IGameObserver::onJumpscare, attacker);
-    changeState(GameState::GameOver);
-}
-
-OfficeSnapshot Game::makeSnapshot() const {
-    OfficeSnapshot snapshot;
-    snapshot.leftDoorClosed = m_office.isDoorClosed(Side::Left);
-    snapshot.rightDoorClosed = m_office.isDoorClosed(Side::Right);
-    snapshot.monitorOpen = m_office.isMonitorOpen();
-    snapshot.selectedCamera = m_office.getSelectedCamera();
-    snapshot.powerOut = m_office.isPowerOut();
-    snapshot.hoursPassed = m_clock.getHoursPassed();
-    return snapshot;
+    changeState(EGameState::GameOver);
 }
 
 // ---------------- Acțiunile jucătorului ----------------
 
-void Game::toggleDoor(Side side) {
-    if (m_stateMachine.isPlaying() && m_office.toggleDoor(side)) {
-        m_dispatcher->notify(&IGameObserver::onDoorChanged, side, m_office.isDoorClosed(side));
+void Game::toggleDoor(EOfficeSide side) {
+    if (m_stateMachine.isPlaying() && m_office->toggleDoor(side)) {
+        m_dispatcher->notify(&IGameObserver::onDoorChanged, side, m_office->isDoorClosed(side));
     }
 }
 
-void Game::toggleLight(Side side) {
-    if (m_stateMachine.isPlaying() && m_office.toggleLight(side)) {
-        m_dispatcher->notify(&IGameObserver::onLightChanged, side, m_office.isLightOn(side));
+void Game::toggleLight(EOfficeSide side) {
+    if (m_stateMachine.isPlaying() && m_office->toggleLight(side)) {
+        m_dispatcher->notify(&IGameObserver::onLightChanged, side, m_office->isLightOn(side));
     }
 }
 
 void Game::toggleMonitor() {
-    if (m_stateMachine.isPlaying() && m_office.toggleMonitor()) {
-        m_dispatcher->notify(&IGameObserver::onMonitorChanged, m_office.isMonitorOpen());
+    if (m_stateMachine.isPlaying() && m_office->toggleMonitor()) {
+        m_dispatcher->notify(&IGameObserver::onMonitorChanged, m_office->isMonitorOpen());
     }
 }
 
-void Game::selectCamera(CameraId camera) {
-    if (m_stateMachine.isPlaying() && m_office.selectCamera(camera)) {
+void Game::selectCamera(ECamera camera) {
+    if (m_stateMachine.isPlaying() && m_office->selectCamera(camera)) {
         m_dispatcher->notify(&IGameObserver::onCameraChanged, camera);
     }
 }
 
 // ---------------- Interogări ----------------
 
-GameState Game::getState() const { return m_stateMachine.getState(); }
+EGameState Game::getState() const { return m_stateMachine.getState(); }
 int Game::getNight() const { return m_currentNight; }
 int Game::getHour() const { return m_clock.getDisplayHour(); }
 int Game::getPowerPercent() const { return m_power.getPercent(); }
-bool Game::isDoorClosed(Side side) const { return m_office.isDoorClosed(side); }
-bool Game::isLightOn(Side side) const { return m_office.isLightOn(side); }
-bool Game::isMonitorOpen() const { return m_office.isMonitorOpen(); }
-CameraId Game::getSelectedCamera() const { return m_office.getSelectedCamera(); }
+bool Game::isDoorClosed(EOfficeSide side) const { return m_office->isDoorClosed(side); }
+bool Game::isLightOn(EOfficeSide side) const { return m_office->isLightOn(side); }
+bool Game::isMonitorOpen() const { return m_office->isMonitorOpen(); }
+ECamera Game::getSelectedCamera() const { return m_office->getSelectedCamera(); }
 
-Room Game::getAnimatronicRoom(AnimatronicId animatronic) const {
+ERoom Game::getAnimatronicRoom(EAnimatronicType animatronic) const {
     return m_animatronics->getRoom(animatronic);
 }
 

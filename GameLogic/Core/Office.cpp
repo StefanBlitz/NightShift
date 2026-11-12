@@ -10,15 +10,15 @@ void Office::reset() {
     m_doorClosed[0] = m_doorClosed[1] = false;
     m_lightOn[0] = m_lightOn[1] = false;
     m_monitorOpen = false;
-    m_selectedCamera = CameraId::Cam1A;
+    m_selectedCamera = ECamera::Cam1A;
     m_powerOut = false;
 }
 
-int Office::index(Side side) {
-    return side == Side::Left ? 0 : 1;
+int Office::index(EOfficeSide side) {
+    return side == EOfficeSide::Left ? 0 : 1;
 }
 
-bool Office::toggleDoor(Side side) {
+bool Office::toggleDoor(EOfficeSide side) {
     if (m_powerOut) {
         return false;
     }
@@ -26,7 +26,7 @@ bool Office::toggleDoor(Side side) {
     return true;
 }
 
-bool Office::toggleLight(Side side) {
+bool Office::toggleLight(EOfficeSide side) {
     if (m_powerOut) {
         return false;
     }
@@ -42,7 +42,7 @@ bool Office::toggleMonitor() {
     return true;
 }
 
-bool Office::selectCamera(CameraId camera) {
+bool Office::selectCamera(ECamera camera) {
     if (m_powerOut || !m_monitorOpen || camera == m_selectedCamera) {
         return false;
     }
@@ -57,11 +57,11 @@ void Office::cutPower() {
     m_powerOut = true;
 }
 
-bool Office::isDoorClosed(Side side) const {
+bool Office::isDoorClosed(EOfficeSide side) const {
     return m_doorClosed[index(side)];
 }
 
-bool Office::isLightOn(Side side) const {
+bool Office::isLightOn(EOfficeSide side) const {
     return m_lightOn[index(side)];
 }
 
@@ -69,7 +69,14 @@ bool Office::isMonitorOpen() const {
     return m_monitorOpen;
 }
 
-CameraId Office::getSelectedCamera() const {
+ECamera Office::getSelectedCamera() const {
+    return m_selectedCamera;
+}
+
+std::optional<ECamera> Office::getWatchedCamera() const {
+    if (!m_monitorOpen) {
+        return std::nullopt;
+    }
     return m_selectedCamera;
 }
 

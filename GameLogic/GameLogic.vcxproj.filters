@@ -21,7 +21,7 @@
     <ClInclude Include="API\IGameObserver.h">
       <Filter>API</Filter>
     </ClInclude>
-    <ClInclude Include="API\IRandomSource.h">
+    <ClInclude Include="API\IRandomGenerator.h">
       <Filter>API</Filter>
     </ClInclude>
     <ClInclude Include="API\ITimeSource.h">
@@ -40,6 +40,12 @@
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\IAnimatronicSystem.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\IGameEventNotifier.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\IOfficeState.h">
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Core\NightClock.h">

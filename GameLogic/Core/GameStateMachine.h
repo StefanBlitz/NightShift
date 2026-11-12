@@ -7,16 +7,16 @@ namespace nightshift {
 // Mașina de stări: ține starea curentă și permite doar tranzițiile valide.
 class GameStateMachine {
 public:
-    GameState getState() const;
+    EGameState getState() const;
     bool isPlaying() const;
 
-    static bool canTransition(GameState from, GameState to);
+    static bool canTransition(EGameState from, EGameState to);
 
     // Întoarce true dacă tranziția a fost permisă și s-a făcut.
-    bool transitionTo(GameState newState);
+    bool transitionTo(EGameState newState);
 
 private:
-    GameState m_state = GameState::MainMenu;
+    EGameState m_state = EGameState::MainMenu;
 };
 
 } // namespace nightshift

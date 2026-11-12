@@ -13,10 +13,30 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="CoreTests">
+      <UniqueIdentifier>{3d6f2a4e-8b1c-4f7a-9e25-6c0b7d4a1f93}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameTests.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CoreTests\CoreTestsMain.cpp">
+      <Filter>CoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="CoreTests\EventDispatcherTests.cpp">
+      <Filter>CoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="CoreTests\GameCoreTests.cpp">
+      <Filter>CoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="CoreTests\OfficeTests.cpp">
+      <Filter>CoreTests</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CoreTests\CoreMocks.h">
+      <Filter>CoreTests</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

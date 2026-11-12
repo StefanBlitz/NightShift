@@ -23,13 +23,15 @@
     <ClInclude Include="API\GameFactory.h" />
     <ClInclude Include="API\IGame.h" />
     <ClInclude Include="API\IGameObserver.h" />
-    <ClInclude Include="API\IRandomSource.h" />
+    <ClInclude Include="API\IRandomGenerator.h" />
     <ClInclude Include="API\ITimeSource.h" />
     <ClInclude Include="Core\EventDispatcher.h" />
     <ClInclude Include="Core\Game.h" />
     <ClInclude Include="Core\GameConfig.h" />
     <ClInclude Include="Core\GameStateMachine.h" />
     <ClInclude Include="Core\IAnimatronicSystem.h" />
+    <ClInclude Include="Core\IGameEventNotifier.h" />
+    <ClInclude Include="Core\IOfficeState.h" />
     <ClInclude Include="Core\NightClock.h" />
     <ClInclude Include="Core\Office.h" />
     <ClInclude Include="Core\PlaceholderAnimatronicSystem.h" />
@@ -108,7 +110,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -126,7 +128,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -142,7 +144,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -160,7 +162,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>

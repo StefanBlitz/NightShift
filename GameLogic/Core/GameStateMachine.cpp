@@ -2,31 +2,31 @@
 
 namespace nightshift {
 
-GameState GameStateMachine::getState() const {
+EGameState GameStateMachine::getState() const {
     return m_state;
 }
 
 bool GameStateMachine::isPlaying() const {
-    return m_state == GameState::Playing;
+    return m_state == EGameState::Playing;
 }
 
-bool GameStateMachine::canTransition(GameState from, GameState to) {
+bool GameStateMachine::canTransition(EGameState from, EGameState to) {
     switch (from) {
-    case GameState::MainMenu:
-        return to == GameState::Playing;
-    case GameState::Playing:
-        return to == GameState::Paused || to == GameState::GameOver ||
-               to == GameState::NightWon;
-    case GameState::Paused:
-        return to == GameState::Playing || to == GameState::MainMenu;
-    case GameState::GameOver:
-    case GameState::NightWon:
-        return to == GameState::MainMenu || to == GameState::Playing;
+    case EGameState::MainMenu:
+        return to == EGameState::Playing;
+    case EGameState::Playing:
+        return to == EGameState::Paused || to == EGameState::GameOver ||
+               to == EGameState::NightWon;
+    case EGameState::Paused:
+        return to == EGameState::Playing || to == EGameState::MainMenu;
+    case EGameState::GameOver:
+    case EGameState::NightWon:
+        return to == EGameState::MainMenu || to == EGameState::Playing;
     }
     return false;
 }
 
-bool GameStateMachine::transitionTo(GameState newState) {
+bool GameStateMachine::transitionTo(EGameState newState) {
     if (!canTransition(m_state, newState)) {
         return false;
     }
