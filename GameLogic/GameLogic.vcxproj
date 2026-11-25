@@ -151,6 +151,31 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\Aggressiveness.h" />
+    <ClInclude Include="Core\AnimatronicSystemFactory.h" />
+    <ClInclude Include="Core\Game.h" />
+    <ClInclude Include="Core\GameConfig.h" />
+    <ClInclude Include="Core\GameStateMachine.h" />
+    <ClInclude Include="Core\IAnimatronicMoveListener.h" />
+    <ClInclude Include="Core\IAnimatronicSystem.h" />
+    <ClInclude Include="Core\NightClock.h" />
+    <ClInclude Include="Core\ObserverRegistry.h" />
+    <ClInclude Include="Core\Office.h" />
+    <ClInclude Include="Core\OfficeSnapshot.h" />
+    <ClInclude Include="Core\PowerSupply.h" />
+    <ClInclude Include="Core\StandardRandomGenerator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\Game.cpp" />
+    <ClCompile Include="Core\GameFactory.cpp" />
+    <ClCompile Include="Core\GameStateMachine.cpp" />
+    <ClCompile Include="Core\NightClock.cpp" />
+    <ClCompile Include="Core\ObserverRegistry.cpp" />
+    <ClCompile Include="Core\Office.cpp" />
+    <ClCompile Include="Core\PowerSupply.cpp" />
+    <ClCompile Include="Core\StandardRandomGenerator.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
