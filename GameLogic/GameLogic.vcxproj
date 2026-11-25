@@ -143,12 +143,18 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Animatronics\Animatronic.h" />
     <ClInclude Include="Animatronics\BuildingMap.h" />
+    <ClInclude Include="Animatronics\DashWhenUnwatchedBehaviour.h" />
+    <ClInclude Include="Animatronics\DoorChaserBehaviour.h" />
+    <ClInclude Include="Animatronics\FrozenWhenWatchedBehaviour.h" />
+    <ClInclude Include="Animatronics\IAnimatronicBehavior.h" />
     <ClInclude Include="API\AnimatronicEnums.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Animatronics\Animatronic.cpp" />
     <ClCompile Include="Animatronics\BuildingMap.cpp" />
     <ClCompile Include="GameLogic.cpp" />
     <ClCompile Include="pch.cpp">

@@ -33,6 +33,21 @@
     <ClInclude Include="Animatronics\BuildingMap.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
+    <ClInclude Include="Animatronics\Animatronic.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
+    <ClInclude Include="Animatronics\DoorChaserBehaviour.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
+    <ClInclude Include="Animatronics\FrozenWhenWatchedBehaviour.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
+    <ClInclude Include="Animatronics\IAnimatronicBehavior.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
+    <ClInclude Include="Animatronics\DashWhenUnwatchedBehaviour.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="GameLogic.cpp">
@@ -42,6 +57,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Animatronics\BuildingMap.cpp">
+      <Filter>Animatronics</Filter>
+    </ClCompile>
+    <ClCompile Include="Animatronics\Animatronic.cpp">
       <Filter>Animatronics</Filter>
     </ClCompile>
   </ItemGroup>

@@ -16,6 +16,8 @@ public:
     const std::vector<ERoom>& getNeighbors(ERoom room) const;
     std::optional<ECamera> getCamera(ERoom room) const;
     std::optional<int> getDistance(ERoom from, ERoom to) const;
+    std::vector<ERoom> getNeighborsCloserTo(ERoom from, ERoom target) const;
+    bool isRoomWatched(ERoom room, std::optional<ECamera> watchedCamera) const;
 
 private:
     std::unordered_map<ERoom, std::vector<ERoom>> neighbors_;

@@ -73,4 +73,32 @@ std::optional<int> BuildingMap::getDistance(ERoom from, ERoom to) const
         }
     }
     return std::nullopt;
+
+
+}
+
+std::vector<ERoom> BuildingMap::getNeighborsCloserTo(ERoom from, ERoom target) const
+{
+    std::vector<ERoom> closerNeighbors;
+
+    const std::optional<int> currentDistance = getDistance(from, target);
+    if (!currentDistance.has_value())
+    {
+        return closerNeighbors;
+    }
+
+    for (const ERoom neighbor : getNeighbors(from))
+    {
+        const std::optional<int> neighborDistance = getDistance(neighbor, target);
+        if (neighborDistance.has_value() && *neighborDistance < *currentDistance)
+        {
+            closerNeighbors.push_back(neighbor);
+        }
+    }
+    return closerNeighbors;
+}
+
+bool BuildingMap::isRoomWatched(ERoom room, std::optional<ECamera> watchedCamera) const
+{
+    return watchedCamera.has_value() && getCamera(room) == watchedCamera;
 }
