@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37301.10 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12315.225 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameLogic", "GameLogic\GameLogic.vcxproj", "{1014D77D-A943-4545-9437-92DFBBB352F5}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameTests", "GameTests\GameTests.vcxproj", "{AEAC3D33-18A2-4FA9-91E3-FEC424A208E9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameUI", "GameUI\GameUI.vcxproj", "{D7040438-C918-4B30-AE78-41F354DF3CB5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,6 +33,14 @@ Global
 		{AEAC3D33-18A2-4FA9-91E3-FEC424A208E9}.Release|x64.Build.0 = Release|x64
 		{AEAC3D33-18A2-4FA9-91E3-FEC424A208E9}.Release|x86.ActiveCfg = Release|Win32
 		{AEAC3D33-18A2-4FA9-91E3-FEC424A208E9}.Release|x86.Build.0 = Release|Win32
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Debug|x64.ActiveCfg = Debug|x64
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Debug|x64.Build.0 = Debug|x64
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Debug|x86.ActiveCfg = Debug|Win32
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Debug|x86.Build.0 = Debug|Win32
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Release|x64.ActiveCfg = Release|x64
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Release|x64.Build.0 = Release|x64
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Release|x86.ActiveCfg = Release|Win32
+		{D7040438-C918-4B30-AE78-41F354DF3CB5}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

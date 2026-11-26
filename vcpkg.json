@@ -2,7 +2,8 @@
   "name": "nightshift",
   "version": "0.1.0",
   "dependencies": [
-    "gtest"
+    "gtest",
+  "sfml"
   ],
   "builtin-baseline": "e9b9012b4eea442947623fa7811aaa6c8ab7fde4"
 }
