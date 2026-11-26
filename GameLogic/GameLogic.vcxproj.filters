@@ -126,6 +126,24 @@
     <ClInclude Include="API\AnimatronicEnums.h">
       <Filter>API</Filter>
     </ClInclude>
+    <ClInclude Include="API\GameEnums.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\GameFactory.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IGame.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IGameObserver.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IGameSubject.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IRandomGenerator.h">
+      <Filter>API</Filter>
+    </ClInclude>
     <ClInclude Include="Animatronics\BuildingMap.h">
       <Filter>Animatronics</Filter>
     </ClInclude>

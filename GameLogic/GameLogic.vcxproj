@@ -150,6 +150,12 @@
     <ClInclude Include="Animatronics\FrozenWhenWatchedBehaviour.h" />
     <ClInclude Include="Animatronics\IAnimatronicBehavior.h" />
     <ClInclude Include="API\AnimatronicEnums.h" />
+    <ClInclude Include="API\GameEnums.h" />
+    <ClInclude Include="API\GameFactory.h" />
+    <ClInclude Include="API\IGame.h" />
+    <ClInclude Include="API\IGameObserver.h" />
+    <ClInclude Include="API\IGameSubject.h" />
+    <ClInclude Include="API\IRandomGenerator.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
