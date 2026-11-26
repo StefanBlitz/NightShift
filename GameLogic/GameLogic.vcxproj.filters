@@ -1,6 +1,102 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Core">
+      <UniqueIdentifier>{75a1eb0e-8a0a-489e-a2c5-16aad0ac0b04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Configuration">
+      <UniqueIdentifier>{f4e4bad9-bf67-42ed-bb5a-19cf9356d46f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Random Generator">
+      <UniqueIdentifier>{9444a71b-14c7-47c7-984d-4dfd0b5998b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Observer">
+      <UniqueIdentifier>{9a7cef86-cfbe-4f1b-a5c2-45f7ece60e48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\State Machine">
+      <UniqueIdentifier>{9f3d0607-5c5c-463c-b4d7-d52168bef5e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Clock">
+      <UniqueIdentifier>{3771c131-e806-43e3-a1e2-1122c30b4613}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Power Supply">
+      <UniqueIdentifier>{2dfa230f-c5a3-4946-88e7-cc5c2e980c0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Office">
+      <UniqueIdentifier>{46c1dd6c-4ad0-490e-aafe-4ce2c248c693}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Game">
+      <UniqueIdentifier>{d70a9f7d-b1a8-4138-ae7b-88062d044df5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\OfficeSnapshot.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\IAnimatronicMoveListener.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\IAnimatronicSystem.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\AnimatronicSystemFactory.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GameConfig.h">
+      <Filter>Core\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Aggressiveness.h">
+      <Filter>Core\Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\StandardRandomGenerator.h">
+      <Filter>Core\Random Generator</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ObserverRegistry.h">
+      <Filter>Core\Observer</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GameStateMachine.h">
+      <Filter>Core\State Machine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\NightClock.h">
+      <Filter>Core\Clock</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\PowerSupply.h">
+      <Filter>Core\Power Supply</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Office.h">
+      <Filter>Core\Office</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Game.h">
+      <Filter>Core\Game</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\StandardRandomGenerator.cpp">
+      <Filter>Core\Random Generator</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\ObserverRegistry.cpp">
+      <Filter>Core\Observer</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GameStateMachine.cpp">
+      <Filter>Core\State Machine</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\NightClock.cpp">
+      <Filter>Core\Clock</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\PowerSupply.cpp">
+      <Filter>Core\Power Supply</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Office.cpp">
+      <Filter>Core\Office</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Game.cpp">
+      <Filter>Core\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GameFactory.cpp">
+      <Filter>Core\Game</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
     <Filter Include="Source Files">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
