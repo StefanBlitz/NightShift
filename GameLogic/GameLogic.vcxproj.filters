@@ -150,16 +150,16 @@
     <ClInclude Include="Animatronics\Animatronic.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
-    <ClInclude Include="Animatronics\DoorChaserBehaviour.h">
+    <ClInclude Include="Animatronics\DoorChaserBehavior.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
-    <ClInclude Include="Animatronics\FrozenWhenWatchedBehaviour.h">
+    <ClInclude Include="Animatronics\FrozenWhenWatchedBehavior.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
     <ClInclude Include="Animatronics\IAnimatronicBehavior.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
-    <ClInclude Include="Animatronics\DashWhenUnwatchedBehaviour.h">
+    <ClInclude Include="Animatronics\DashWhenUnwatchedBehavior.h">
       <Filter>Animatronics</Filter>
     </ClInclude>
   </ItemGroup>

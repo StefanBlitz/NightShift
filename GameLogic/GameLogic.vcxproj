@@ -145,9 +145,9 @@
   <ItemGroup>
     <ClInclude Include="Animatronics\Animatronic.h" />
     <ClInclude Include="Animatronics\BuildingMap.h" />
-    <ClInclude Include="Animatronics\DashWhenUnwatchedBehaviour.h" />
-    <ClInclude Include="Animatronics\DoorChaserBehaviour.h" />
-    <ClInclude Include="Animatronics\FrozenWhenWatchedBehaviour.h" />
+    <ClInclude Include="Animatronics\DashWhenUnwatchedBehavior.h" />
+    <ClInclude Include="Animatronics\DoorChaserBehavior.h" />
+    <ClInclude Include="Animatronics\FrozenWhenWatchedBehavior.h" />
     <ClInclude Include="Animatronics\IAnimatronicBehavior.h" />
     <ClInclude Include="API\AnimatronicEnums.h" />
     <ClInclude Include="API\GameEnums.h" />
