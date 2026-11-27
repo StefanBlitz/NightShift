@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "MenuScreen.h"
 #include "ResourceManager.h"
 
 int main()
@@ -10,12 +11,21 @@ int main()
     {
         ResourceManager resources("Assets");
 
-        sf::RenderWindow window(sf::VideoMode({ 1280u, 720u }), "NightShift");
+        sf::RenderWindow window(sf::VideoMode({ 1280u, 720u }), "NightShift",
+            sf::Style::Titlebar | sf::Style::Close);
         window.setFramerateLimit(60);
 
-        sf::Text title(resources.getFont("VT323-Regular.ttf"), "NIGHT SHIFT", 96);
-        title.setFillColor(sf::Color::White);
-        title.setPosition({ 440.f, 280.f });
+        MenuActions actions;
+        actions.newNight = [] { std::cout << "Noapte noua\n"; };
+        actions.continueNight = [] { std::cout << "Continua\n"; };
+        actions.settings = [] { std::cout << "Setari\n"; };
+        actions.exit = [&window] { window.close(); };
+
+        MenuScreen menu(resources.getFont("VT323-Regular.ttf"), std::move(actions));
+        menu.setContinueEnabled(false); // mai tarziu: game->canContinue()
+
+        IScreen& currentScreen = menu;
+        sf::Clock clock;
 
         while (window.isOpen())
         {
@@ -25,10 +35,16 @@ int main()
                 {
                     window.close();
                 }
+                else
+                {
+                    currentScreen.handleEvent(*event);
+                }
             }
 
+            currentScreen.update(clock.restart().asSeconds());
+
             window.clear(sf::Color::Black);
-            window.draw(title);
+            currentScreen.draw(window);
             window.display();
         }
     }
