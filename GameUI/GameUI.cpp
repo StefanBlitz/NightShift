@@ -4,6 +4,13 @@
 
 #include "MenuScreen.h"
 #include "ResourceManager.h"
+#include "SettingsScreen.h"
+
+enum class EUiScreen
+{
+    Menu,
+    Settings
+};
 
 int main()
 {
@@ -15,16 +22,29 @@ int main()
             sf::Style::Titlebar | sf::Style::Close);
         window.setFramerateLimit(60);
 
+        EUiScreen activeScreen = EUiScreen::Menu;
+        const sf::Font& font = resources.getFont("VT323-Regular.ttf");
+
         MenuActions actions;
         actions.newNight = [] { std::cout << "Noapte noua\n"; };
         actions.continueNight = [] { std::cout << "Continua\n"; };
-        actions.settings = [] { std::cout << "Setari\n"; };
+        actions.settings = [&activeScreen] { activeScreen = EUiScreen::Settings; };
         actions.exit = [&window] { window.close(); };
 
-        MenuScreen menu(resources.getFont("VT323-Regular.ttf"), std::move(actions));
-        menu.setContinueEnabled(false); // mai tarziu: game->canContinue()
+        MenuScreen menu(font, std::move(actions));
+        menu.setContinueEnabled(false);
 
-        IScreen& currentScreen = menu;
+        SettingsScreen settings(font, [&activeScreen] { activeScreen = EUiScreen::Menu; });
+
+        auto currentScreen = [&]() -> IScreen&
+            {
+                if (activeScreen == EUiScreen::Settings)
+                {
+                    return settings;
+                }
+                return menu;
+            };
+
         sf::Clock clock;
 
         while (window.isOpen())
@@ -37,14 +57,14 @@ int main()
                 }
                 else
                 {
-                    currentScreen.handleEvent(*event);
+                    currentScreen().handleEvent(*event);
                 }
             }
 
-            currentScreen.update(clock.restart().asSeconds());
+            currentScreen().update(clock.restart().asSeconds());
 
             window.clear(sf::Color::Black);
-            currentScreen.draw(window);
+            currentScreen().draw(window);
             window.display();
         }
     }

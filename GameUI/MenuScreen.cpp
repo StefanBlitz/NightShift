@@ -13,7 +13,6 @@ namespace
     constexpr float buttonSpacing = 20.f;
     const sf::Vector2f buttonSize(320.f, 60.f);
 
-    // pozitia butonului "Continua" in ordinea din constructor
     constexpr std::size_t continueEntryIndex = 1;
 }
 
