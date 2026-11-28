@@ -4,8 +4,8 @@
 
 namespace
 {
-    constexpr unsigned labelSize = 40;
-    constexpr float outlineThickness = 2.f;
+    constexpr unsigned labelSize = 60;
+    constexpr float outlineThickness = 3.f;
 
     const sf::Color normalFill(30, 30, 30);
     const sf::Color hoveredFill(110, 0, 0);
@@ -21,7 +21,7 @@ Button::Button(const sf::Font& font, const std::string& label, sf::Vector2f posi
     background_.setSize(size);
     background_.setOutlineThickness(outlineThickness);
     background_.setOutlineColor(outlineColor);
-    centerText(label_, position + size / 2.f);
+    setLabel(label);
     refreshColors();
 }
 
@@ -57,4 +57,10 @@ void Button::refreshColors()
 {
     background_.setFillColor(enabled_ && hovered_ ? hoveredFill : normalFill);
     label_.setFillColor(enabled_ ? enabledTextColor : disabledTextColor);
+}
+
+void Button::setLabel(const std::string& label)
+{
+    label_.setString(label);
+    centerText(label_, background_.getPosition() + background_.getSize() / 2.f);
 }

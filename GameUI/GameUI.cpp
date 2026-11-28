@@ -12,15 +12,50 @@ enum class EUiScreen
     Settings
 };
 
+namespace
+{
+    const sf::Vector2u designSize(1920u, 1080u);
+    const sf::Vector2u windowSize(1280u, 720u);
+
+    void applyWindowMode(sf::RenderWindow& window, bool fullscreen)
+    {
+        if (fullscreen)
+        {
+            window.create(sf::VideoMode::getDesktopMode(), "NightShift", sf::State::Fullscreen);
+        }
+        else
+        {
+            window.create(sf::VideoMode(windowSize), "NightShift", sf::Style::Titlebar | sf::Style::Close);
+        }
+
+        window.setFramerateLimit(60);
+        window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(designSize))));
+    }
+
+    sf::Event toViewCoordinates(const sf::Event& event, const sf::RenderWindow& window)
+    {
+        auto toView = [&window](sf::Vector2i pixel) { return sf::Vector2i(window.mapPixelToCoords(pixel)); };
+
+        if (const auto* moved = event.getIf<sf::Event::MouseMoved>())
+        {
+            return sf::Event::MouseMoved{ toView(moved->position) };
+        }
+        if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>())
+        {
+            return sf::Event::MouseButtonPressed{ pressed->button, toView(pressed->position) };
+        }
+        return event;
+    }
+}
+
 int main()
 {
     try
     {
         ResourceManager resources("Assets");
 
-        sf::RenderWindow window(sf::VideoMode({ 1280u, 720u }), "NightShift",
-            sf::Style::Titlebar | sf::Style::Close);
-        window.setFramerateLimit(60);
+        sf::RenderWindow window;
+        applyWindowMode(window, false);
 
         EUiScreen activeScreen = EUiScreen::Menu;
         const sf::Font& font = resources.getFont("VT323-Regular.ttf");
@@ -34,7 +69,9 @@ int main()
         MenuScreen menu(font, std::move(actions));
         menu.setContinueEnabled(false);
 
-        SettingsScreen settings(font, [&activeScreen] { activeScreen = EUiScreen::Menu; });
+        SettingsScreen settings(font, false,
+            [&window](bool fullscreen) { applyWindowMode(window, fullscreen); },
+            [&activeScreen] { activeScreen = EUiScreen::Menu; });
 
         auto currentScreen = [&]() -> IScreen&
             {
@@ -57,7 +94,7 @@ int main()
                 }
                 else
                 {
-                    currentScreen().handleEvent(*event);
+                    currentScreen().handleEvent(toViewCoordinates(*event, window));
                 }
             }
 

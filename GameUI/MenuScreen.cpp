@@ -6,12 +6,12 @@
 
 namespace
 {
-    constexpr unsigned titleSize = 96;
-    constexpr float screenCenterX = 640.f;
-    constexpr float titleY = 160.f;
-    constexpr float firstButtonY = 300.f;
-    constexpr float buttonSpacing = 20.f;
-    const sf::Vector2f buttonSize(320.f, 60.f);
+    constexpr unsigned titleSize = 144;
+    constexpr float screenCenterX = 960.f;
+    constexpr float titleY = 240.f;
+    constexpr float firstButtonY = 450.f;
+    constexpr float buttonSpacing = 30.f;
+    const sf::Vector2f buttonSize(480.f, 90.f);
 
     constexpr std::size_t continueEntryIndex = 1;
 }

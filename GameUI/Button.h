@@ -16,6 +16,7 @@ public:
 
     void draw(sf::RenderTarget& target) const;
 
+    void setLabel(const std::string& label);
 private:
     void refreshColors();
 
