@@ -5,11 +5,13 @@
 #include "MenuScreen.h"
 #include "ResourceManager.h"
 #include "SettingsScreen.h"
+#include "OfficeScreen.h"
 
 enum class EUiScreen
 {
     Menu,
-    Settings
+    Settings, 
+    Office
 };
 
 namespace
@@ -61,7 +63,7 @@ int main()
         const sf::Font& font = resources.getFont("VT323-Regular.ttf");
 
         MenuActions actions;
-        actions.newNight = [] { std::cout << "Noapte noua\n"; };
+        actions.newNight = [&activeScreen] { activeScreen = EUiScreen::Office; };
         actions.continueNight = [] { std::cout << "Continua\n"; };
         actions.settings = [&activeScreen] { activeScreen = EUiScreen::Settings; };
         actions.exit = [&window] { window.close(); };
@@ -73,11 +75,21 @@ int main()
             [&window](bool fullscreen) { applyWindowMode(window, fullscreen); },
             [&activeScreen] { activeScreen = EUiScreen::Menu; });
 
+        OfficeActions officeActions;
+        officeActions.toggleDoor = [](ESide side) { std::cout << "Door " << (side == ESide::Left ? "left" : "right") << '\n'; };
+        officeActions.toggleLight = [](ESide side) { std::cout << "Light " << (side == ESide::Left ? "left" : "right") << '\n'; };
+        officeActions.toggleMonitor = [] { std::cout << "Monitor\n"; };
+        OfficeScreen office(font, std::move(officeActions));
+
         auto currentScreen = [&]() -> IScreen&
             {
                 if (activeScreen == EUiScreen::Settings)
                 {
                     return settings;
+                }
+                if (activeScreen == EUiScreen::Office)
+                {
+                    return office;
                 }
                 return menu;
             };
