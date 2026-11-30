@@ -1,14 +1,12 @@
 #pragma once
 
-
-#include <functional>
-
-#include "ButtonGroup.h"
 #include <array>
 #include <cstddef>
+#include <functional>
 
 #include <SFML/Graphics.hpp>
 
+#include "ButtonGroup.h"
 #include "GameEnums.h"
 #include "IScreen.h"
 
@@ -24,9 +22,6 @@ class OfficeScreen : public IScreen
 public:
     OfficeScreen(const sf::Font& font, OfficeActions actions);
 
-    void setHour(int hour);
-    void setNight(int night);
-    void setPower(int percent);
     void setDoor(ESide side, EDoorState state);
     void setLight(ESide side, ELightState state);
 
@@ -45,9 +40,6 @@ private:
     static std::size_t indexOf(ESide side);
     static void refreshDoor(DoorView& door);
 
-    sf::Text hourText_;
-    sf::Text nightText_;
-    sf::Text powerText_;
     std::array<DoorView, 2> doors_;
     ButtonGroup buttons_;
 };

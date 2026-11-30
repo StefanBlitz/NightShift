@@ -148,7 +148,9 @@
   <ItemGroup>
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="ButtonGroup.cpp" />
+    <ClCompile Include="CameraScreen.cpp" />
     <ClCompile Include="GameUI.cpp" />
+    <ClCompile Include="Hud.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
     <ClCompile Include="OfficeScreen.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
@@ -162,6 +164,8 @@
   <ItemGroup>
     <ClInclude Include="Button.h" />
     <ClInclude Include="ButtonGroup.h" />
+    <ClInclude Include="CameraScreen.h" />
+    <ClInclude Include="Hud.h" />
     <ClInclude Include="IScreen.h" />
     <ClInclude Include="MenuScreen.h" />
     <ClInclude Include="OfficeScreen.h" />

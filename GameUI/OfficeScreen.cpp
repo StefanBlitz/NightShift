@@ -1,15 +1,9 @@
 #include "OfficeScreen.h"
+
 #include <utility>
-#include <string>
 
 namespace
 {
-    constexpr unsigned hourSize = 72;
-    constexpr unsigned infoSize = 48;
-    const sf::Vector2f hourPosition(60.f, 30.f);
-    const sf::Vector2f nightPosition(60.f, 110.f);
-    const sf::Vector2f powerPosition(1540.f, 30.f);
-
     const sf::Vector2f doorwaySize(320.f, 660.f);
     const std::array<sf::Vector2f, 2> doorwayPositions = { sf::Vector2f(120.f, 240.f), sf::Vector2f(1480.f, 240.f) };
     constexpr float doorwayOutline = 4.f;
@@ -26,14 +20,7 @@ namespace
 }
 
 OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
-    : hourText_(font, "", hourSize)
-    , nightText_(font, "", infoSize)
-    , powerText_(font, "", infoSize)
 {
-    hourText_.setPosition(hourPosition);
-    nightText_.setPosition(nightPosition);
-    powerText_.setPosition(powerPosition);
-
     for (std::size_t i = 0; i < doors_.size(); ++i)
     {
         doors_[i].doorway.setPosition(doorwayPositions[i]);
@@ -57,10 +44,6 @@ OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
     }
 
     buttons_.add(Button(font, "Monitor", monitorPosition, monitorSize), std::move(actions.toggleMonitor));
-
-    setHour(0);
-    setNight(1);
-    setPower(100);
 }
 
 std::size_t OfficeScreen::indexOf(ESide side)
@@ -78,22 +61,6 @@ void OfficeScreen::refreshDoor(DoorView& door)
     {
         door.doorway.setFillColor(door.lightOn ? litDoorwayColor : darkDoorwayColor);
     }
-}
-
-void OfficeScreen::setHour(int hour)
-{
-    const int displayHour = hour == 0 ? 12 : hour;
-    hourText_.setString(std::to_string(displayHour) + " AM");
-}
-
-void OfficeScreen::setNight(int night)
-{
-    nightText_.setString("Night " + std::to_string(night));
-}
-
-void OfficeScreen::setPower(int percent)
-{
-    powerText_.setString("Power: " + std::to_string(percent) + "%");
 }
 
 void OfficeScreen::setDoor(ESide side, EDoorState state)
@@ -125,7 +92,4 @@ void OfficeScreen::draw(sf::RenderTarget& target) const
         target.draw(door.doorway);
     }
     buttons_.draw(target);
-    target.draw(hourText_);
-    target.draw(nightText_);
-    target.draw(powerText_);
 }

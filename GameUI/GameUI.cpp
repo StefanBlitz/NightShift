@@ -6,12 +6,15 @@
 #include "ResourceManager.h"
 #include "SettingsScreen.h"
 #include "OfficeScreen.h"
+#include "CameraScreen.h"
+#include "Hud.h"
 
 enum class EUiScreen
 {
     Menu,
     Settings, 
-    Office
+    Office,
+    Cameras
 };
 
 namespace
@@ -61,6 +64,7 @@ int main()
 
         EUiScreen activeScreen = EUiScreen::Menu;
         const sf::Font& font = resources.getFont("VT323-Regular.ttf");
+        Hud hud(font);
 
         MenuActions actions;
         actions.newNight = [&activeScreen] { activeScreen = EUiScreen::Office; };
@@ -78,8 +82,13 @@ int main()
         OfficeActions officeActions;
         officeActions.toggleDoor = [](ESide side) { std::cout << "Door " << (side == ESide::Left ? "left" : "right") << '\n'; };
         officeActions.toggleLight = [](ESide side) { std::cout << "Light " << (side == ESide::Left ? "left" : "right") << '\n'; };
-        officeActions.toggleMonitor = [] { std::cout << "Monitor\n"; };
+        officeActions.toggleMonitor = [&activeScreen] { activeScreen = EUiScreen::Cameras; };
+        
         OfficeScreen office(font, std::move(officeActions));
+        
+        CameraScreen cameras(font,
+            [](ECamera camera) { std::cout << "Camera " << static_cast<int>(camera) + 1 << '\n'; },
+            [&activeScreen] { activeScreen = EUiScreen::Office; });
 
         auto currentScreen = [&]() -> IScreen&
             {
@@ -90,6 +99,10 @@ int main()
                 if (activeScreen == EUiScreen::Office)
                 {
                     return office;
+                }
+                if (activeScreen == EUiScreen::Cameras)
+                {
+                    return cameras;
                 }
                 return menu;
             };
@@ -114,6 +127,10 @@ int main()
 
             window.clear(sf::Color::Black);
             currentScreen().draw(window);
+            if (activeScreen == EUiScreen::Office || activeScreen == EUiScreen::Cameras)
+            {
+                hud.draw(window);
+            }
             window.display();
         }
     }
