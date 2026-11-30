@@ -2,9 +2,8 @@
 
 #include <functional>
 #include <string>
-#include <vector>
 
-#include "Button.h"
+#include "ButtonGroup.h"
 #include "IScreen.h"
 
 struct MenuActions
@@ -27,14 +26,9 @@ public:
     void draw(sf::RenderTarget& target) const override;
 
 private:
-    struct MenuEntry
-    {
-        Button button;
-        std::function<void()> action;
-    };
-
-    void addEntry(const sf::Font& font, const std::string& label, std::function<void()> action);
+    std::size_t addEntry(const sf::Font& font, const std::string& label, std::function<void()> action);
 
     sf::Text title_;
-    std::vector<MenuEntry> entries_;
+    ButtonGroup buttons_;
+    std::size_t continueIndex_ = 0;
 };

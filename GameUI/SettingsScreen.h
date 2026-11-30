@@ -1,8 +1,9 @@
 #pragma once
 
+#include <cstddef>
 #include <functional>
 
-#include "Button.h"
+#include "ButtonGroup.h"
 #include "IScreen.h"
 
 class SettingsScreen : public IScreen
@@ -19,9 +20,8 @@ private:
     void toggleFullscreen();
 
     sf::Text title_;
-    Button fullscreenButton_;
-    Button backButton_;
+    ButtonGroup buttons_;
+    std::size_t fullscreenIndex_ = 0;
     bool fullscreen_;
     std::function<void(bool)> onFullscreenChanged_;
-    std::function<void()> onBack_;
 };

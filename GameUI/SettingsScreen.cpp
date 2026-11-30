@@ -22,19 +22,21 @@ namespace
 SettingsScreen::SettingsScreen(const sf::Font& font, bool fullscreen,
     std::function<void(bool)> onFullscreenChanged, std::function<void()> onBack)
     : title_(font, "SETTINGS", titleSize)
-    , fullscreenButton_(font, fullscreenLabel(fullscreen), fullscreenPosition, fullscreenSize)
-    , backButton_(font, "Back", backPosition, backSize)
     , fullscreen_(fullscreen)
     , onFullscreenChanged_(std::move(onFullscreenChanged))
-    , onBack_(std::move(onBack))
 {
     centerText(title_, titleCenter);
+
+    fullscreenIndex_ = buttons_.add(
+        Button(font, fullscreenLabel(fullscreen_), fullscreenPosition, fullscreenSize),
+        [this] { toggleFullscreen(); });
+    buttons_.add(Button(font, "Back", backPosition, backSize), std::move(onBack));
 }
 
 void SettingsScreen::toggleFullscreen()
 {
     fullscreen_ = !fullscreen_;
-    fullscreenButton_.setLabel(fullscreenLabel(fullscreen_));
+    buttons_.at(fullscreenIndex_).setLabel(fullscreenLabel(fullscreen_));
     if (onFullscreenChanged_)
     {
         onFullscreenChanged_(fullscreen_);
@@ -43,29 +45,7 @@ void SettingsScreen::toggleFullscreen()
 
 void SettingsScreen::handleEvent(const sf::Event& event)
 {
-    if (const auto* moved = event.getIf<sf::Event::MouseMoved>())
-    {
-        const sf::Vector2f point(moved->position);
-        fullscreenButton_.setHovered(fullscreenButton_.contains(point));
-        backButton_.setHovered(backButton_.contains(point));
-    }
-    else if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>())
-    {
-        if (pressed->button != sf::Mouse::Button::Left)
-        {
-            return;
-        }
-
-        const sf::Vector2f point(pressed->position);
-        if (fullscreenButton_.contains(point))
-        {
-            toggleFullscreen();
-        }
-        else if (backButton_.contains(point) && onBack_)
-        {
-            onBack_();
-        }
-    }
+    buttons_.handleEvent(event);
 }
 
 void SettingsScreen::update(double)
@@ -74,6 +54,5 @@ void SettingsScreen::update(double)
 void SettingsScreen::draw(sf::RenderTarget& target) const
 {
     target.draw(title_);
-    fullscreenButton_.draw(target);
-    backButton_.draw(target);
+    buttons_.draw(target);
 }
