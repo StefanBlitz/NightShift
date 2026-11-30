@@ -8,13 +8,20 @@
 #include "OfficeScreen.h"
 #include "CameraScreen.h"
 #include "Hud.h"
+#include "MessageScreen.h"
+#include "JumpscareScreen.h"
 
 enum class EUiScreen
 {
     Menu,
     Settings, 
     Office,
-    Cameras
+    Cameras,
+    Paused,
+    GameOver,
+    NightWon,
+    GameWon,
+    Jumpscare
 };
 
 namespace
@@ -63,6 +70,13 @@ int main()
         applyWindowMode(window, false);
 
         EUiScreen activeScreen = EUiScreen::Menu;
+
+        EUiScreen screenBeforePause = EUiScreen::Office;
+        auto isInNight = [&activeScreen]
+            {
+                return activeScreen == EUiScreen::Office || activeScreen == EUiScreen::Cameras;
+            };
+
         const sf::Font& font = resources.getFont("VT323-Regular.ttf");
         Hud hud(font);
 
@@ -90,19 +104,37 @@ int main()
             [](ECamera camera) { std::cout << "Camera " << static_cast<int>(camera) + 1 << '\n'; },
             [&activeScreen] { activeScreen = EUiScreen::Office; });
 
+        MessageScreen pause(font, "PAUSED", "", {
+    { "Resume", [&] { activeScreen = screenBeforePause; } },
+    { "Main Menu", [&activeScreen] { activeScreen = EUiScreen::Menu; } } });
+
+        auto goToMenu = [&activeScreen] { activeScreen = EUiScreen::Menu; };
+
+        MessageScreen gameOver(font, "GAME OVER", "You didn't make it", {
+            { "Main Menu", goToMenu } });
+
+        MessageScreen nightWon(font, "6 AM", "Night completed", {
+            { "Next Night", [&activeScreen] { activeScreen = EUiScreen::Office; } },
+            { "Main Menu", goToMenu } });
+
+        MessageScreen gameWon(font, "YOU SURVIVED", "All nights completed", {
+            { "Main Menu", goToMenu } });
+
+        JumpscareScreen jumpscare(font, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
+
         auto currentScreen = [&]() -> IScreen&
             {
-                if (activeScreen == EUiScreen::Settings)
+                switch (activeScreen)
                 {
-                    return settings;
-                }
-                if (activeScreen == EUiScreen::Office)
-                {
-                    return office;
-                }
-                if (activeScreen == EUiScreen::Cameras)
-                {
-                    return cameras;
+                case EUiScreen::Settings: return settings;
+                case EUiScreen::Office:   return office;
+                case EUiScreen::Cameras:  return cameras;
+                case EUiScreen::Paused:   return pause;
+                case EUiScreen::GameOver: return gameOver;
+                case EUiScreen::NightWon: return nightWon;
+                case EUiScreen::GameWon:  return gameWon;
+                case EUiScreen::Jumpscare: return jumpscare;
+                case EUiScreen::Menu:     break;
                 }
                 return menu;
             };
@@ -117,6 +149,35 @@ int main()
                 {
                     window.close();
                 }
+                else if (const auto* key = event->getIf<sf::Event::KeyPressed>();
+                    key && key->code == sf::Keyboard::Key::Escape && isInNight())
+                {
+                    screenBeforePause = activeScreen;
+                    activeScreen = EUiScreen::Paused;
+                }
+                // TEMP
+                else if (const auto* debugKey = event->getIf<sf::Event::KeyPressed>();
+                    debugKey && debugKey->code == sf::Keyboard::Key::F1)
+                {
+                    activeScreen = EUiScreen::GameOver;
+                }
+                else if (const auto* debugKey = event->getIf<sf::Event::KeyPressed>();
+                    debugKey && debugKey->code == sf::Keyboard::Key::F2)
+                {
+                    activeScreen = EUiScreen::NightWon;
+                }
+                else if (const auto* debugKey = event->getIf<sf::Event::KeyPressed>();
+                    debugKey && debugKey->code == sf::Keyboard::Key::F3)
+                {
+                    activeScreen = EUiScreen::GameWon;
+
+                }
+                else if (const auto* debugKey = event->getIf<sf::Event::KeyPressed>();
+                    debugKey && debugKey->code == sf::Keyboard::Key::F4)
+                {
+                    jumpscare.start(EAnimatronicType::Frank);
+                    activeScreen = EUiScreen::Jumpscare;
+                }
                 else
                 {
                     currentScreen().handleEvent(toViewCoordinates(*event, window));
@@ -129,7 +190,10 @@ int main()
             currentScreen().draw(window);
             if (activeScreen == EUiScreen::Office || activeScreen == EUiScreen::Cameras)
             {
-                hud.draw(window);
+                if (isInNight())
+                {
+                    hud.draw(window);
+                }
             }
             window.display();
         }
