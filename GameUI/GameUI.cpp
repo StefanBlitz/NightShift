@@ -10,6 +10,7 @@
 #include "Hud.h"
 #include "MessageScreen.h"
 #include "JumpscareScreen.h"
+#include "AudioPlayer.h"
 
 enum class EUiScreen
 {
@@ -65,6 +66,7 @@ int main()
     try
     {
         ResourceManager resources("Assets");
+        AudioPlayer audio("Assets");
 
         sf::RenderWindow window;
         applyWindowMode(window, false);
@@ -182,6 +184,14 @@ int main()
                 {
                     currentScreen().handleEvent(toViewCoordinates(*event, window));
                 }
+            }
+            if (activeScreen == EUiScreen::Menu || activeScreen == EUiScreen::Settings)
+            {
+                audio.playMusic("main_menu.mp3");
+            }
+            else
+            {
+                audio.stopMusic();
             }
 
             currentScreen().update(clock.restart().asSeconds());
