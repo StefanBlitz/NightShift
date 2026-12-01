@@ -1,9 +1,10 @@
 #include "UiGameObserver.h"
 #include <utility>
 
-UiGameObserver::UiGameObserver(Hud& hud, OfficeScreen& office, CameraScreen& cameras,
+UiGameObserver::UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office, CameraScreen& cameras,
     std::function<void(EMonitorState)> onMonitorChanged)
-    : hud_(hud)
+    : game_(game)
+    , hud_(hud)
     , office_(office)
     , cameras_(cameras)
     , monitorChanged_(std::move(onMonitorChanged))
@@ -12,6 +13,7 @@ UiGameObserver::UiGameObserver(Hud& hud, OfficeScreen& office, CameraScreen& cam
 void UiGameObserver::onNightStarted(int night)
 {
     hud_.setNight(night);
+    refreshAnimatronics();
 }
 
 void UiGameObserver::onHourChanged(int hour)
@@ -34,6 +36,7 @@ void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
 void UiGameObserver::onLightChanged(ESide side, ELightState state)
 {
     office_.setLight(side, state);
+    refreshAnimatronics();
 }
 
 void UiGameObserver::onMonitorChanged(EMonitorState state)
@@ -46,6 +49,17 @@ void UiGameObserver::onMonitorChanged(EMonitorState state)
 void UiGameObserver::onCameraSelected(ECamera camera)
 {
     cameras_.setSelectedCamera(camera);
+    refreshAnimatronics();
 }
-void UiGameObserver::onAnimatronicMoved(EAnimatronicType, ERoom, ERoom) {}
+void UiGameObserver::onAnimatronicMoved(EAnimatronicType, ERoom, ERoom)
+{
+    refreshAnimatronics();
+}
 void UiGameObserver::onAnimatronicAttacked(EAnimatronicType) {}
+
+void UiGameObserver::refreshAnimatronics()
+{
+    cameras_.setAnimatronics(game_.getAnimatronicsOnCamera(game_.getSelectedCamera()));
+    office_.setAnimatronicsAtDoor(ESide::Left, game_.getAnimatronicsSeenAtDoor(ESide::Left));
+    office_.setAnimatronicsAtDoor(ESide::Right, game_.getAnimatronicsSeenAtDoor(ESide::Right));
+}

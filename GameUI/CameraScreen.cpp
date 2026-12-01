@@ -1,4 +1,5 @@
 #include "CameraScreen.h"
+#include "UiHelpers.h"
 
 #include <array>
 #include <string>
@@ -57,10 +58,15 @@ namespace
 
     const sf::Vector2f closePosition(460.f, 950.f);
     const sf::Vector2f closeSize(400.f, 80.f);
+
+    constexpr unsigned animatronicsSize = 96;
+    const sf::Vector2f animatronicsCenter(660.f, 560.f);
+    const sf::Color animatronicsColor(200, 30, 30);
 }
 
 CameraScreen::CameraScreen(const sf::Font& font, std::function<void(ECamera)> onSelectCamera, std::function<void()> onClose)
     : cameraName_(font, "", nameSize)
+    , animatronicsText_(font, "", animatronicsSize)
 {
     view_.setPosition(viewPosition);
     view_.setSize(viewSize);
@@ -69,6 +75,8 @@ CameraScreen::CameraScreen(const sf::Font& font, std::function<void(ECamera)> on
     view_.setOutlineColor(viewFrameColor);
 
     cameraName_.setPosition(namePosition);
+
+    animatronicsText_.setFillColor(animatronicsColor);
 
     for (int i = 0; i < cameraCount; ++i)
     {
@@ -99,5 +107,12 @@ void CameraScreen::draw(sf::RenderTarget& target) const
 {
     target.draw(view_);
     target.draw(cameraName_);
+    target.draw(animatronicsText_);
     buttons_.draw(target);
+}
+
+void CameraScreen::setAnimatronics(const std::vector<EAnimatronicType>& animatronics)
+{
+    animatronicsText_.setString(animatronicNames(animatronics));
+    centerText(animatronicsText_, animatronicsCenter);
 }

@@ -1,4 +1,5 @@
 #include "OfficeScreen.h"
+#include "UiHelpers.h"
 
 #include <utility>
 
@@ -17,9 +18,13 @@ namespace
     constexpr float buttonGap = 20.f;
     const sf::Vector2f monitorPosition(760.f, 930.f);
     const sf::Vector2f monitorSize(400.f, 80.f);
+
+    constexpr unsigned visitorSize = 48;
+    const sf::Color visitorColor(200, 30, 30);
 }
 
 OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
+    : doorVisitors_{ sf::Text(font, "", visitorSize), sf::Text(font, "", visitorSize) }
 {
     for (std::size_t i = 0; i < doors_.size(); ++i)
     {
@@ -28,6 +33,7 @@ OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
         doors_[i].doorway.setOutlineThickness(doorwayOutline);
         doors_[i].doorway.setOutlineColor(doorwayFrameColor);
         refreshDoor(doors_[i]);
+        doorVisitors_[i].setFillColor(visitorColor);
     }
 
     for (ESide side : { ESide::Left, ESide::Right })
@@ -91,5 +97,16 @@ void OfficeScreen::draw(sf::RenderTarget& target) const
     {
         target.draw(door.doorway);
     }
+    for (const auto& visitor : doorVisitors_)
+    {
+        target.draw(visitor);
+    }
     buttons_.draw(target);
+}
+
+void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics)
+{
+    const std::size_t index = indexOf(side);
+    doorVisitors_[index].setString(animatronicNames(animatronics));
+    centerText(doorVisitors_[index], doorwayPositions[index] + doorwaySize / 2.f);
 }

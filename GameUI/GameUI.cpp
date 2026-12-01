@@ -126,7 +126,7 @@ int main()
             [&game](ECamera camera) { game->selectCamera(camera); },
             [&game] { game->toggleMonitor(); });
 
-        auto observer = std::make_shared<UiGameObserver>(hud, office, cameras,
+        auto observer = std::make_shared<UiGameObserver>(*game, hud, office, cameras,
             [&activeScreen](EMonitorState state)
             {
                 activeScreen = state == EMonitorState::Open ? EUiScreen::Cameras : EUiScreen::Office;

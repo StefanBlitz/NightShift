@@ -3,12 +3,14 @@
 #include <array>
 #include <cstddef>
 #include <functional>
+#include <vector>
 
 #include <SFML/Graphics.hpp>
 
 #include "ButtonGroup.h"
 #include "GameEnums.h"
 #include "IScreen.h"
+#include "AnimatronicEnums.h"
 
 struct OfficeActions
 {
@@ -24,6 +26,7 @@ public:
 
     void setDoor(ESide side, EDoorState state);
     void setLight(ESide side, ELightState state);
+    void setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics);
 
     void handleEvent(const sf::Event& event) override;
     void update(double deltaSeconds) override;
@@ -41,5 +44,6 @@ private:
     static void refreshDoor(DoorView& door);
 
     std::array<DoorView, 2> doors_;
+    std::array<sf::Text, 2> doorVisitors_;
     ButtonGroup buttons_;
 };

@@ -13,18 +13,6 @@ namespace
     const sf::Vector2f nameCenter(960.f, 540.f);
     const sf::Color brightRed(200, 0, 0);
     const sf::Color darkRed(90, 0, 0);
-
-    const char* animatronicName(EAnimatronicType type)
-    {
-        switch (type)
-        {
-        case EAnimatronicType::Frank:  return "FRANK";
-        case EAnimatronicType::Bart:   return "BART";
-        case EAnimatronicType::Chiki:  return "CHIKI";
-        case EAnimatronicType::Ferret: return "FERRET";
-        }
-        return "?";
-    }
 }
 
 JumpscareScreen::JumpscareScreen(const sf::Font& font, std::function<void()> onFinished)

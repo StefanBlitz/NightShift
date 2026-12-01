@@ -5,11 +5,12 @@
 #include "OfficeScreen.h"
 #include <functional>
 #include "CameraScreen.h"
+#include "IGame.h"
 
 class UiGameObserver : public IGameObserver
 {
 public:
-    UiGameObserver(Hud& hud, OfficeScreen& office, CameraScreen& cameras,
+    UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office, CameraScreen& cameras,
         std::function<void(EMonitorState)> onMonitorChanged);
 
     void onGameStateChanged(EGameState state) override;
@@ -28,8 +29,10 @@ public:
     void onAnimatronicAttacked(EAnimatronicType type) override;
 
 private:
+    const IGame& game_;
     Hud& hud_;
     OfficeScreen& office_;
     CameraScreen& cameras_;
     std::function<void(EMonitorState)> monitorChanged_;
+    void refreshAnimatronics();
 };
