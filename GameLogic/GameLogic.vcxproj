@@ -144,6 +144,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Animatronics\Animatronic.h" />
+    <ClInclude Include="Animatronics\AnimatronicConfig.h" />
+    <ClInclude Include="Animatronics\AnimatronicSystem.h" />
     <ClInclude Include="Animatronics\BuildingMap.h" />
     <ClInclude Include="Animatronics\DashWhenUnwatchedBehavior.h" />
     <ClInclude Include="Animatronics\DoorChaserBehavior.h" />
@@ -161,6 +163,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Animatronics\Animatronic.cpp" />
+    <ClCompile Include="Animatronics\AnimatronicSystem.cpp" />
+    <ClCompile Include="Animatronics\AnimatronicSystemFactory.cpp" />
     <ClCompile Include="Animatronics\BuildingMap.cpp" />
     <ClCompile Include="GameLogic.cpp" />
     <ClCompile Include="pch.cpp">

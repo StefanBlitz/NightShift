@@ -69,6 +69,12 @@
     <ClInclude Include="Core\Game.h">
       <Filter>Core\Game</Filter>
     </ClInclude>
+    <ClInclude Include="Animatronics\AnimatronicConfig.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
+    <ClInclude Include="Animatronics\AnimatronicSystem.h">
+      <Filter>Animatronics</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\StandardRandomGenerator.cpp">
@@ -94,6 +100,12 @@
     </ClCompile>
     <ClCompile Include="Core\GameFactory.cpp">
       <Filter>Core\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Animatronics\AnimatronicSystem.cpp">
+      <Filter>Animatronics</Filter>
+    </ClCompile>
+    <ClCompile Include="Animatronics\AnimatronicSystemFactory.cpp">
+      <Filter>Animatronics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
