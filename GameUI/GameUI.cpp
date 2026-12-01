@@ -1,6 +1,9 @@
 #include <iostream>
 
 #include <SFML/Graphics.hpp>
+#include <memory>
+
+#include "GameFactory.h"
 
 #include "AudioPlayer.h"
 #include "CameraScreen.h"
@@ -47,7 +50,9 @@ namespace
         window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(designSize))));
     }
 
-    // Converts mouse positions from screen pixels to the 1920x1080 design coordinates
+    // --- game ---
+    std::unique_ptr<IGame> game = createGame();
+   
     sf::Event toViewCoordinates(const sf::Event& event, const sf::RenderWindow& window)
     {
         auto toView = [&window](sf::Vector2i pixel) { return sf::Vector2i(window.mapPixelToCoords(pixel)); };
@@ -77,7 +82,7 @@ int main()
         sf::RenderWindow window;
         applyWindowMode(window, false);
 
-        // ---------- Navigation state ----------
+        // --- navigation ---
 
         EUiScreen activeScreen = EUiScreen::Menu;
         EUiScreen screenBeforePause = EUiScreen::Office;
@@ -88,22 +93,21 @@ int main()
             };
         auto goToMenu = [&activeScreen] { activeScreen = EUiScreen::Menu; };
 
-        // ---------- Menu screens ----------
+        // --- menu screens ---
 
         MenuActions menuActions;
-        menuActions.newNight = [&activeScreen] { activeScreen = EUiScreen::Office; };
-        menuActions.continueNight = [] { std::cout << "Continue\n"; };
+        menuActions.newNight = [&] { game->startNewGame(); activeScreen = EUiScreen::Office; };
+        menuActions.continueNight = [&] { game->continueGame(); activeScreen = EUiScreen::Office; };
         menuActions.settings = [&activeScreen] { activeScreen = EUiScreen::Settings; };
         menuActions.exit = [&window] { window.close(); };
 
         MenuScreen menu(font, std::move(menuActions));
-        menu.setContinueEnabled(false);
 
         SettingsScreen settings(font, false,
             [&window](bool fullscreen) { applyWindowMode(window, fullscreen); },
             goToMenu);
 
-        // ---------- Night screens ----------
+        // --- night screens ---
 
         Hud hud(font);
 
@@ -118,11 +122,10 @@ int main()
             [](ECamera camera) { std::cout << "Camera " << static_cast<int>(camera) + 1 << '\n'; },
             [&activeScreen] { activeScreen = EUiScreen::Office; });
 
-        // ---------- Pause and end screens ----------
 
         MessageScreen pause(font, "PAUSED", "", {
-            { "Resume", [&] { activeScreen = screenBeforePause; } },
-            { "Main Menu", goToMenu } });
+            { "Resume", [&] { game->resume(); activeScreen = screenBeforePause; } },
+            { "Main Menu", [&] { game->returnToMenu(); activeScreen = EUiScreen::Menu; } } });
 
         MessageScreen gameOver(font, "GAME OVER", "You didn't make it", {
             { "Main Menu", goToMenu } });
@@ -136,7 +139,7 @@ int main()
 
         JumpscareScreen jumpscare(font, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
 
-        // ---------- Active screen lookup ----------
+        // --- active screen loop ---
 
         auto currentScreen = [&]() -> IScreen&
             {
@@ -155,7 +158,7 @@ int main()
                 return menu;
             };
 
-        // ---------- Main loop ----------
+        // --- main loop --0
 
         sf::Clock clock;
 
@@ -172,10 +175,11 @@ int main()
                 }
                 else if (key && key->code == sf::Keyboard::Key::Escape && isInNight())
                 {
+                    game->pause();
                     screenBeforePause = activeScreen;
                     activeScreen = EUiScreen::Paused;
                 }
-                // TEMP: debug keys for testing screens without game logic
+                // temp keys for testing
                 else if (key && key->code == sf::Keyboard::Key::F1)
                 {
                     activeScreen = EUiScreen::GameOver;
@@ -199,7 +203,7 @@ int main()
                 }
             }
 
-            // Music
+            // music
             if (activeScreen == EUiScreen::Menu || activeScreen == EUiScreen::Settings)
             {
                 audio.playMusic("main_menu.mp3");
@@ -209,10 +213,13 @@ int main()
                 audio.stopMusic();
             }
 
-            // Update
-            currentScreen().update(clock.restart().asSeconds());
+            // updt
+            const double deltaSeconds = clock.restart().asSeconds();
+            game->update(deltaSeconds);
+            currentScreen().update(deltaSeconds);
+            menu.setContinueEnabled(game->canContinue());
 
-            // Draw
+            // draw
             window.clear(sf::Color::Black);
             currentScreen().draw(window);
             if (isInNight())
