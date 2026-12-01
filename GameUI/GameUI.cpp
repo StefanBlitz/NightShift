@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <memory>
+#include <string>
 
 #include "GameFactory.h"
 
@@ -87,19 +88,20 @@ int main()
         // --- navigation ---
 
         EUiScreen activeScreen = EUiScreen::Menu;
-        EUiScreen screenBeforePause = EUiScreen::Office;
+     
 
         auto isInNight = [&activeScreen]
             {
                 return activeScreen == EUiScreen::Office || activeScreen == EUiScreen::Cameras;
             };
         auto goToMenu = [&activeScreen] { activeScreen = EUiScreen::Menu; };
+        auto returnToMenu = [&game] { game->returnToMenu(); };
 
         // --- menu screens ---
 
         MenuActions menuActions;
-        menuActions.newNight = [&] { game->startNewGame(); activeScreen = EUiScreen::Office; };
-        menuActions.continueNight = [&] { game->continueGame(); activeScreen = EUiScreen::Office; };
+        menuActions.newNight = [&game] { game->startNewGame(); };
+        menuActions.continueNight = [&game] { game->continueGame(); };
         menuActions.settings = [&activeScreen] { activeScreen = EUiScreen::Settings; };
         menuActions.exit = [&window] { window.close(); };
 
@@ -126,31 +128,73 @@ int main()
             [&game](ECamera camera) { game->selectCamera(camera); },
             [&game] { game->toggleMonitor(); });
 
-        auto observer = std::make_shared<UiGameObserver>(*game, hud, office, cameras,
-            [&activeScreen](EMonitorState state)
-            {
-                activeScreen = state == EMonitorState::Open ? EUiScreen::Cameras : EUiScreen::Office;
-            });
-        game->addObserver(observer);
-
-        
 
 
         MessageScreen pause(font, "PAUSED", "", {
-            { "Resume", [&] { game->resume(); activeScreen = screenBeforePause; } },
-            { "Main Menu", [&] { game->returnToMenu(); activeScreen = EUiScreen::Menu; } } });
+            { "Resume", [&game] { game->resume(); } },
+            { "Main Menu", returnToMenu } });
 
         MessageScreen gameOver(font, "GAME OVER", "You didn't make it", {
-            { "Main Menu", goToMenu } });
+            { "Main Menu", returnToMenu } });
 
         MessageScreen nightWon(font, "6 AM", "Night completed", {
-            { "Next Night", [&activeScreen] { activeScreen = EUiScreen::Office; } },
-            { "Main Menu", goToMenu } });
+            { "Next Night", [&game] { game->continueGame(); } },
+            { "Main Menu", returnToMenu } });
 
         MessageScreen gameWon(font, "YOU SURVIVED", "All nights completed", {
-            { "Main Menu", goToMenu } });
+            { "Main Menu", returnToMenu } });
 
         JumpscareScreen jumpscare(font, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
+
+
+
+
+        ObserverCallbacks observerCallbacks;
+        observerCallbacks.monitorChanged = [&activeScreen](EMonitorState state)
+            {
+                activeScreen = state == EMonitorState::Open ? EUiScreen::Cameras : EUiScreen::Office;
+            };
+
+        observerCallbacks.stateChanged = [&](EGameState state)
+            {
+                switch (state)
+                {
+                case EGameState::MainMenu:
+                    activeScreen = EUiScreen::Menu;
+                    break;
+                case EGameState::Playing:
+                    activeScreen = game->getMonitorState() == EMonitorState::Open ? EUiScreen::Cameras : EUiScreen::Office;
+                    break;
+                case EGameState::Paused:
+                    activeScreen = EUiScreen::Paused;
+                    break;
+                case EGameState::NightWon:
+                    nightWon.setSubtitle("Night " + std::to_string(game->getNight()) + " completed");
+                    activeScreen = EUiScreen::NightWon;
+                    break;
+                case EGameState::GameWon:
+                    activeScreen = EUiScreen::GameWon;
+                    break;
+                case EGameState::GameOver:
+                    if (activeScreen != EUiScreen::Jumpscare)
+                    {
+                        activeScreen = EUiScreen::GameOver;
+                    }
+                    break;
+                }
+            };
+
+        observerCallbacks.attacked = [&](EAnimatronicType type)
+            {
+                jumpscare.start(type);
+                activeScreen = EUiScreen::Jumpscare;
+            };
+
+        auto observer = std::make_shared<UiGameObserver>(*game, hud, office, cameras, std::move(observerCallbacks));
+        game->addObserver(observer);
+
+
+
 
         // --- active screen loop ---
 
@@ -189,26 +233,6 @@ int main()
                 else if (key && key->code == sf::Keyboard::Key::Escape && isInNight())
                 {
                     game->pause();
-                    screenBeforePause = activeScreen;
-                    activeScreen = EUiScreen::Paused;
-                }
-                // temp keys for testing
-                else if (key && key->code == sf::Keyboard::Key::F1)
-                {
-                    activeScreen = EUiScreen::GameOver;
-                }
-                else if (key && key->code == sf::Keyboard::Key::F2)
-                {
-                    activeScreen = EUiScreen::NightWon;
-                }
-                else if (key && key->code == sf::Keyboard::Key::F3)
-                {
-                    activeScreen = EUiScreen::GameWon;
-                }
-                else if (key && key->code == sf::Keyboard::Key::F4)
-                {
-                    jumpscare.start(EAnimatronicType::Frank);
-                    activeScreen = EUiScreen::Jumpscare;
                 }
                 else
                 {

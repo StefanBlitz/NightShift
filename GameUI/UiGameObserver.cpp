@@ -2,12 +2,12 @@
 #include <utility>
 
 UiGameObserver::UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office, CameraScreen& cameras,
-    std::function<void(EMonitorState)> onMonitorChanged)
+    ObserverCallbacks callbacks)
     : game_(game)
     , hud_(hud)
     , office_(office)
     , cameras_(cameras)
-    , monitorChanged_(std::move(onMonitorChanged))
+    , callbacks_(std::move(callbacks))
 {}
 
 void UiGameObserver::onNightStarted(int night)
@@ -26,7 +26,14 @@ void UiGameObserver::onPowerChanged(int percent)
     hud_.setPower(percent);
 }
 
-void UiGameObserver::onGameStateChanged(EGameState) {}
+void UiGameObserver::onGameStateChanged(EGameState state)
+{
+    if (callbacks_.stateChanged)
+    {
+        callbacks_.stateChanged(state);
+    }
+}
+
 void UiGameObserver::onPowerOutage() {}
 
 void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
@@ -41,21 +48,30 @@ void UiGameObserver::onLightChanged(ESide side, ELightState state)
 
 void UiGameObserver::onMonitorChanged(EMonitorState state)
 {
-    if (monitorChanged_)
+    if (callbacks_.monitorChanged)
     {
-        monitorChanged_(state);
+        callbacks_.monitorChanged(state);
     }
 }
+
 void UiGameObserver::onCameraSelected(ECamera camera)
 {
     cameras_.setSelectedCamera(camera);
     refreshAnimatronics();
 }
+
 void UiGameObserver::onAnimatronicMoved(EAnimatronicType, ERoom, ERoom)
 {
     refreshAnimatronics();
 }
-void UiGameObserver::onAnimatronicAttacked(EAnimatronicType) {}
+
+void UiGameObserver::onAnimatronicAttacked(EAnimatronicType type)
+{
+    if (callbacks_.attacked)
+    {
+        callbacks_.attacked(type);
+    }
+}
 
 void UiGameObserver::refreshAnimatronics()
 {

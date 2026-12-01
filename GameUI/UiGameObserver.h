@@ -7,11 +7,18 @@
 #include "CameraScreen.h"
 #include "IGame.h"
 
+struct ObserverCallbacks
+{
+    std::function<void(EMonitorState)> monitorChanged;
+    std::function<void(EGameState)> stateChanged;
+    std::function<void(EAnimatronicType)> attacked;
+};
+
 class UiGameObserver : public IGameObserver
 {
 public:
     UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office, CameraScreen& cameras,
-        std::function<void(EMonitorState)> onMonitorChanged);
+        ObserverCallbacks callbacks);
 
     void onGameStateChanged(EGameState state) override;
     void onNightStarted(int night) override;
@@ -33,6 +40,6 @@ private:
     Hud& hud_;
     OfficeScreen& office_;
     CameraScreen& cameras_;
-    std::function<void(EMonitorState)> monitorChanged_;
+    ObserverCallbacks callbacks_;
     void refreshAnimatronics();
 };
