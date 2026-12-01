@@ -170,6 +170,7 @@
     <ClCompile Include="OfficeScreen.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="SettingsScreen.cpp" />
+    <ClCompile Include="UiGameObserver.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\GameLogic\GameLogic.vcxproj">
@@ -189,6 +190,7 @@
     <ClInclude Include="OfficeScreen.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="SettingsScreen.h" />
+    <ClInclude Include="UiGameObserver.h" />
     <ClInclude Include="UiHelpers.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

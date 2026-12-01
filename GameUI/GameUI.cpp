@@ -14,6 +14,7 @@
 #include "OfficeScreen.h"
 #include "ResourceManager.h"
 #include "SettingsScreen.h"
+#include "UiGameObserver.h"
 
 enum class EUiScreen
 {
@@ -110,6 +111,9 @@ int main()
         // --- night screens ---
 
         Hud hud(font);
+
+        auto observer = std::make_shared<UiGameObserver>(hud);
+        game->addObserver(observer);
 
         OfficeActions officeActions;
         officeActions.toggleDoor = [](ESide side) { std::cout << "Door " << (side == ESide::Left ? "left" : "right") << '\n'; };
