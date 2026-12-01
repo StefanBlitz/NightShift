@@ -27,6 +27,7 @@ public:
     void setDoor(ESide side, EDoorState state);
     void setLight(ESide side, ELightState state);
     void setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics);
+    void setPowerOut(bool powerOut);
 
     void handleEvent(const sf::Event& event) override;
     void update(double deltaSeconds) override;
@@ -46,4 +47,7 @@ private:
     std::array<DoorView, 2> doors_;
     std::array<sf::Text, 2> doorVisitors_;
     ButtonGroup buttons_;
+    sf::RectangleShape darkness_;
+    bool powerOut_ = false;
+
 };

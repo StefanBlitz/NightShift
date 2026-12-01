@@ -12,6 +12,7 @@ UiGameObserver::UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office
 
 void UiGameObserver::onNightStarted(int night)
 {
+    office_.setPowerOut(false);
     hud_.setNight(night);
     refreshAnimatronics();
 }
@@ -34,7 +35,10 @@ void UiGameObserver::onGameStateChanged(EGameState state)
     }
 }
 
-void UiGameObserver::onPowerOutage() {}
+void UiGameObserver::onPowerOutage()
+{
+    office_.setPowerOut(true);
+}
 
 void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
 {

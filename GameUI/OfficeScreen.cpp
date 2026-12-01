@@ -21,6 +21,9 @@ namespace
 
     constexpr unsigned visitorSize = 48;
     const sf::Color visitorColor(200, 30, 30);
+
+    const sf::Vector2f screenSize(1920.f, 1080.f);
+    const sf::Color darknessColor(0, 0, 0, 220);
 }
 
 OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
@@ -50,6 +53,9 @@ OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
     }
 
     buttons_.add(Button(font, "Monitor", monitorPosition, monitorSize), std::move(actions.toggleMonitor));
+
+    darkness_.setSize(screenSize);
+    darkness_.setFillColor(darknessColor);
 }
 
 std::size_t OfficeScreen::indexOf(ESide side)
@@ -102,6 +108,11 @@ void OfficeScreen::draw(sf::RenderTarget& target) const
         target.draw(visitor);
     }
     buttons_.draw(target);
+
+    if (powerOut_)
+    {
+        target.draw(darkness_);
+    }
 }
 
 void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics)
@@ -109,4 +120,9 @@ void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatro
     const std::size_t index = indexOf(side);
     doorVisitors_[index].setString(animatronicNames(animatronics));
     centerText(doorVisitors_[index], doorwayPositions[index] + doorwaySize / 2.f);
+}
+
+void OfficeScreen::setPowerOut(bool powerOut)
+{
+    powerOut_ = powerOut;
 }
