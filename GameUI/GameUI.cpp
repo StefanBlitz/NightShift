@@ -122,8 +122,14 @@ int main()
         officeActions.toggleLight = [&game](ESide side) { game->toggleLight(side); };
         officeActions.toggleMonitor = [&game] { game->toggleMonitor(); };
 
-        OfficeScreen office(font, std::move(officeActions));
+        OfficeBackground officeBackground{
+    resources.getTexture("office_bg.png"),
+    resources.getTexture("office_left_light.png"),
+    resources.getTexture("office_right_light.png"),
+    resources.getTexture("door_left.png"),
+    resources.getTexture("door_right.png") };
 
+        OfficeScreen office(font, officeBackground, std::move(officeActions));
         CameraScreen cameras(font,
             [&game](ECamera camera) { game->selectCamera(camera); },
             [&game] { game->toggleMonitor(); });

@@ -24,11 +24,38 @@ namespace
 
     const sf::Vector2f screenSize(1920.f, 1080.f);
     const sf::Color darknessColor(0, 0, 0, 220);
+
+    constexpr float leftDoorTextureX = 55.f;
+    constexpr float rightDoorTextureX = 1285.f;
 }
 
-OfficeScreen::OfficeScreen(const sf::Font& font, OfficeActions actions)
-    : doorVisitors_{ sf::Text(font, "", visitorSize), sf::Text(font, "", visitorSize) }
+OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& background, OfficeActions actions)
+    : normalTexture_(&background.normal)
+    , leftLightTexture_(&background.leftLight)
+    , rightLightTexture_(&background.rightLight)
+    , leftHalf_(background.normal)
+    , rightHalf_(background.normal)
+    , leftDoor_(background.leftDoor)
+    , rightDoor_(background.rightDoor)
+    , doorVisitors_{ sf::Text(font, "", visitorSize), sf::Text(font, "", visitorSize) }
 {
+    const sf::Vector2i textureSize(background.normal.getSize());
+    const int halfWidth = textureSize.x / 2;
+    leftHalf_.setTextureRect(sf::IntRect({ 0, 0 }, { halfWidth, textureSize.y }));
+    rightHalf_.setTextureRect(sf::IntRect({ halfWidth, 0 }, { textureSize.x - halfWidth, textureSize.y }));
+
+    const float scale = screenSize.y / static_cast<float>(textureSize.y);
+    const float left = (screenSize.x - static_cast<float>(textureSize.x) * scale) / 2.f;
+    leftHalf_.setScale({ scale, scale });
+    rightHalf_.setScale({ scale, scale });
+    leftHalf_.setPosition({ left, 0.f });
+    rightHalf_.setPosition({ left + static_cast<float>(halfWidth) * scale, 0.f });
+
+    leftDoor_.setScale({ scale, scale });
+    rightDoor_.setScale({ scale, scale });
+    leftDoor_.setPosition({ left + leftDoorTextureX * scale, 0.f });
+    rightDoor_.setPosition({ left + rightDoorTextureX * scale, 0.f });
+
     for (std::size_t i = 0; i < doors_.size(); ++i)
     {
         doors_[i].doorway.setPosition(doorwayPositions[i]);
@@ -63,6 +90,12 @@ std::size_t OfficeScreen::indexOf(ESide side)
     return side == ESide::Left ? 0 : 1;
 }
 
+void OfficeScreen::refreshBackground()
+{
+    leftHalf_.setTexture(doors_[0].lightOn ? *leftLightTexture_ : *normalTexture_);
+    rightHalf_.setTexture(doors_[1].lightOn ? *rightLightTexture_ : *normalTexture_);
+}
+
 void OfficeScreen::refreshDoor(DoorView& door)
 {
     if (door.closed)
@@ -87,6 +120,7 @@ void OfficeScreen::setLight(ESide side, ELightState state)
     DoorView& door = doors_[indexOf(side)];
     door.lightOn = state == ELightState::On;
     refreshDoor(door);
+    refreshBackground();
 }
 
 void OfficeScreen::handleEvent(const sf::Event& event)
@@ -99,10 +133,22 @@ void OfficeScreen::update(double)
 
 void OfficeScreen::draw(sf::RenderTarget& target) const
 {
-    for (const auto& door : doors_)
+    target.draw(leftHalf_);
+    target.draw(rightHalf_);
+
+    if (doors_[0].closed)
     {
-        target.draw(door.doorway);
+        target.draw(leftDoor_);
     }
+    if (doors_[1].closed)
+    {
+        target.draw(rightDoor_);
+    }
+
+    //for (const auto& door : doors_)
+    //{
+       // target.draw(door.doorway);
+    //}
     for (const auto& visitor : doorVisitors_)
     {
         target.draw(visitor);

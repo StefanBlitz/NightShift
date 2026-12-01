@@ -12,6 +12,15 @@
 #include "IScreen.h"
 #include "AnimatronicEnums.h"
 
+struct OfficeBackground
+{
+    const sf::Texture& normal;
+    const sf::Texture& leftLight;
+    const sf::Texture& rightLight;
+    const sf::Texture& leftDoor;
+    const sf::Texture& rightDoor;
+};
+
 struct OfficeActions
 {
     std::function<void(ESide)> toggleDoor;
@@ -22,7 +31,7 @@ struct OfficeActions
 class OfficeScreen : public IScreen
 {
 public:
-    OfficeScreen(const sf::Font& font, OfficeActions actions);
+    OfficeScreen(const sf::Font& font, const OfficeBackground& background, OfficeActions actions);
 
     void setDoor(ESide side, EDoorState state);
     void setLight(ESide side, ELightState state);
@@ -43,6 +52,16 @@ private:
 
     static std::size_t indexOf(ESide side);
     static void refreshDoor(DoorView& door);
+
+    void refreshBackground();
+
+    const sf::Texture* normalTexture_;
+    const sf::Texture* leftLightTexture_;
+    const sf::Texture* rightLightTexture_;
+    sf::Sprite leftHalf_;
+    sf::Sprite rightHalf_;
+    sf::Sprite leftDoor_;
+    sf::Sprite rightDoor_;
 
     std::array<DoorView, 2> doors_;
     std::array<sf::Text, 2> doorVisitors_;

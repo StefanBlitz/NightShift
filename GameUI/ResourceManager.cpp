@@ -4,16 +4,25 @@
 
 ResourceManager::ResourceManager(std::filesystem::path assetsFolder)
     : assetsFolder_(std::move(assetsFolder))
-{
+{}
 
+template <typename TResource>
+const TResource& ResourceManager::getOrLoad(Cache<TResource>& cache, const std::string& subfolder, const std::string& fileName)
+{
+    auto found = cache.find(fileName);
+    if (found == cache.end())
+    {
+        found = cache.try_emplace(fileName, assetsFolder_ / subfolder / fileName).first;
+    }
+    return found->second;
 }
 
 const sf::Font& ResourceManager::getFont(const std::string& fileName)
 {
-    auto found = fonts_.find(fileName);
-    if (found == fonts_.end())
-    {
-        found = fonts_.try_emplace(fileName, assetsFolder_ / "fonts" / fileName).first;
-    }
-    return found->second;
+    return getOrLoad(fonts_, "fonts", fileName);
+}
+
+const sf::Texture& ResourceManager::getTexture(const std::string& fileName)
+{
+    return getOrLoad(textures_, "textures", fileName);
 }
