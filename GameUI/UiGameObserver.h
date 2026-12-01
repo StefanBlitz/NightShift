@@ -2,11 +2,15 @@
 
 #include "Hud.h"
 #include "IGameObserver.h"
+#include "OfficeScreen.h"
+#include <functional>
+#include "CameraScreen.h"
 
 class UiGameObserver : public IGameObserver
 {
 public:
-    explicit UiGameObserver(Hud& hud);
+    UiGameObserver(Hud& hud, OfficeScreen& office, CameraScreen& cameras,
+        std::function<void(EMonitorState)> onMonitorChanged);
 
     void onGameStateChanged(EGameState state) override;
     void onNightStarted(int night) override;
@@ -25,4 +29,7 @@ public:
 
 private:
     Hud& hud_;
+    OfficeScreen& office_;
+    CameraScreen& cameras_;
+    std::function<void(EMonitorState)> monitorChanged_;
 };

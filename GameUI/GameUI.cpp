@@ -51,8 +51,6 @@ namespace
         window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(designSize))));
     }
 
-    // --- game ---
-    std::unique_ptr<IGame> game = createGame();
    
     sf::Event toViewCoordinates(const sf::Event& event, const sf::RenderWindow& window)
     {
@@ -83,6 +81,9 @@ int main()
         sf::RenderWindow window;
         applyWindowMode(window, false);
 
+        // --- game ---
+        std::unique_ptr<IGame> game = createGame();
+
         // --- navigation ---
 
         EUiScreen activeScreen = EUiScreen::Menu;
@@ -112,19 +113,27 @@ int main()
 
         Hud hud(font);
 
-        auto observer = std::make_shared<UiGameObserver>(hud);
-        game->addObserver(observer);
+        
 
         OfficeActions officeActions;
-        officeActions.toggleDoor = [](ESide side) { std::cout << "Door " << (side == ESide::Left ? "left" : "right") << '\n'; };
-        officeActions.toggleLight = [](ESide side) { std::cout << "Light " << (side == ESide::Left ? "left" : "right") << '\n'; };
-        officeActions.toggleMonitor = [&activeScreen] { activeScreen = EUiScreen::Cameras; };
+        officeActions.toggleDoor = [&game](ESide side) { game->toggleDoor(side); };
+        officeActions.toggleLight = [&game](ESide side) { game->toggleLight(side); };
+        officeActions.toggleMonitor = [&game] { game->toggleMonitor(); };
 
         OfficeScreen office(font, std::move(officeActions));
 
         CameraScreen cameras(font,
-            [](ECamera camera) { std::cout << "Camera " << static_cast<int>(camera) + 1 << '\n'; },
-            [&activeScreen] { activeScreen = EUiScreen::Office; });
+            [&game](ECamera camera) { game->selectCamera(camera); },
+            [&game] { game->toggleMonitor(); });
+
+        auto observer = std::make_shared<UiGameObserver>(hud, office, cameras,
+            [&activeScreen](EMonitorState state)
+            {
+                activeScreen = state == EMonitorState::Open ? EUiScreen::Cameras : EUiScreen::Office;
+            });
+        game->addObserver(observer);
+
+        
 
 
         MessageScreen pause(font, "PAUSED", "", {
