@@ -6,12 +6,14 @@
 #include <functional>
 #include "CameraScreen.h"
 #include "IGame.h"
+#include <string>
 
 struct ObserverCallbacks
 {
     std::function<void(EMonitorState)> monitorChanged;
     std::function<void(EGameState)> stateChanged;
     std::function<void(EAnimatronicType)> attacked;
+    std::function<void(const std::string&)> playSound;
 };
 
 class UiGameObserver : public IGameObserver

@@ -43,7 +43,12 @@ void UiGameObserver::onPowerOutage()
 void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
 {
     office_.setDoor(side, state);
+    if (callbacks_.playSound)
+    {
+        callbacks_.playSound("door.mp3");
+    }
 }
+
 void UiGameObserver::onLightChanged(ESide side, ELightState state)
 {
     office_.setLight(side, state);

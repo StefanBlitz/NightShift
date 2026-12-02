@@ -6,6 +6,7 @@
 
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
 
 class ResourceManager
 {
@@ -14,6 +15,7 @@ public:
 
     const sf::Font& getFont(const std::string& fileName);
     const sf::Texture& getTexture(const std::string& fileName);
+    const sf::SoundBuffer& getSoundBuffer(const std::string& fileName);
 
 private:
     template <typename TResource>
@@ -25,4 +27,5 @@ private:
     std::filesystem::path assetsFolder_;
     Cache<sf::Font> fonts_;
     Cache<sf::Texture> textures_;
+    Cache<sf::SoundBuffer> soundBuffers_;
 };

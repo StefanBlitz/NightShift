@@ -26,3 +26,8 @@ const sf::Texture& ResourceManager::getTexture(const std::string& fileName)
 {
     return getOrLoad(textures_, "textures", fileName);
 }
+
+const sf::SoundBuffer& ResourceManager::getSoundBuffer(const std::string& fileName)
+{
+    return getOrLoad(soundBuffers_, "sfx", fileName);
+}

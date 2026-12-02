@@ -196,6 +196,11 @@ int main()
                 activeScreen = EUiScreen::Jumpscare;
             };
 
+        observerCallbacks.playSound = [&](const std::string& fileName)
+            {
+                audio.playSound(resources.getSoundBuffer(fileName));
+            };
+
         auto observer = std::make_shared<UiGameObserver>(*game, hud, office, cameras, std::move(observerCallbacks));
         game->addObserver(observer);
 
@@ -246,10 +251,14 @@ int main()
                 }
             }
 
-            // music
+            /// music
             if (activeScreen == EUiScreen::Menu || activeScreen == EUiScreen::Settings)
             {
                 audio.playMusic("main_menu.mp3");
+            }
+            else if (isInNight())
+            {
+                audio.playMusic("office_ambience.mp3");
             }
             else
             {
