@@ -7,6 +7,7 @@
 #include "CameraScreen.h"
 #include "IGame.h"
 #include <string>
+#include <array>
 
 struct ObserverCallbacks
 {
@@ -44,4 +45,11 @@ private:
     CameraScreen& cameras_;
     ObserverCallbacks callbacks_;
     void refreshAnimatronics();
+
+    void refreshUsage();
+
+    std::array<bool, 2> doorsClosed_{};
+    std::array<bool, 2> lightsOn_{};
+    bool monitorOpen_ = false;
+
 };
