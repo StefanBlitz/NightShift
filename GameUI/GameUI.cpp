@@ -228,6 +228,7 @@ int main()
         // --- main loop --0
 
         sf::Clock clock;
+        double gameSpeed = 1.0;
 
         while (window.isOpen())
         {
@@ -244,6 +245,21 @@ int main()
                 {
                     game->pause();
                 }
+           
+#ifdef _DEBUG
+                else if (key && key->code == sf::Keyboard::Key::F1)
+                {
+                    gameSpeed = 1.0;
+                }
+                else if (key && key->code == sf::Keyboard::Key::F2)
+                {
+                    gameSpeed = 10.0;
+                }
+                else if (key && key->code == sf::Keyboard::Key::F3)
+                {
+                    gameSpeed = 30.0;
+                }
+#endif
                 else
                 {
                     currentScreen().handleEvent(toViewCoordinates(*event, window));
@@ -266,7 +282,7 @@ int main()
 
             // updt
             const double deltaSeconds = clock.restart().asSeconds();
-            game->update(deltaSeconds);
+            game->update(deltaSeconds* gameSpeed);
             currentScreen().update(deltaSeconds);
             menu.setContinueEnabled(game->canContinue());
 
