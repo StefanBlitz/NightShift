@@ -123,13 +123,14 @@ int main()
         officeActions.toggleMonitor = [&game] { game->toggleMonitor(); };
 
         OfficeBackground officeBackground{
-    resources.getTexture("office_bg.png"),
-    resources.getTexture("office_left_light.png"),
-    resources.getTexture("office_right_light.png"),
-    resources.getTexture("door_left.png"),
-    resources.getTexture("door_right.png") };
+            resources.getTexture("office_bg.png"),
+            resources.getTexture("office_left_light.png"),
+            resources.getTexture("office_right_light.png"),
+            resources.getTexture("door_left.png"),
+            resources.getTexture("door_right.png") };
 
         OfficeScreen office(font, officeBackground, std::move(officeActions));
+
         CameraScreen cameras(font,
             [&game](ECamera camera) { game->selectCamera(camera); },
             [&game] { game->toggleMonitor(); });
@@ -151,8 +152,6 @@ int main()
             { "Main Menu", returnToMenu } });
 
         JumpscareScreen jumpscare(font, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
-
-
 
 
         ObserverCallbacks observerCallbacks;

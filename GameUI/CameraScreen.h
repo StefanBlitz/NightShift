@@ -25,4 +25,7 @@ private:
     sf::Text cameraName_;
     sf::Text animatronicsText_;
     ButtonGroup buttons_;
+
+    sf::RectangleShape officeMarker_;
+    sf::Text officeLabel_;
 };

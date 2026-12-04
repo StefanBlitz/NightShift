@@ -62,17 +62,23 @@ namespace
     constexpr unsigned animatronicsSize = 96;
     const sf::Vector2f animatronicsCenter(660.f, 560.f);
     const sf::Color animatronicsColor(200, 30, 30);
+    const sf::Vector2f officePosition(1510.f, 780.f);
+    const sf::Color officeColor(40, 70, 40);
+    const sf::Color officeFrameColor(120, 200, 120);
+    constexpr unsigned officeLabelSize = 40;
 }
 
 CameraScreen::CameraScreen(const sf::Font& font, std::function<void(ECamera)> onSelectCamera, std::function<void()> onClose)
     : cameraName_(font, "", nameSize)
     , animatronicsText_(font, "", animatronicsSize)
+    , officeLabel_(font, "YOU", officeLabelSize)
 {
     view_.setPosition(viewPosition);
     view_.setSize(viewSize);
     view_.setFillColor(viewColor);
     view_.setOutlineThickness(viewOutline);
     view_.setOutlineColor(viewFrameColor);
+
 
     cameraName_.setPosition(namePosition);
 
@@ -88,6 +94,13 @@ CameraScreen::CameraScreen(const sf::Font& font, std::function<void(ECamera)> on
     buttons_.add(Button(font, "Close", closePosition, closeSize), std::move(onClose));
 
     setSelectedCamera(ECamera::Stage);
+    officeMarker_.setPosition(officePosition);
+    officeMarker_.setSize(mapButtonSize);
+    officeMarker_.setFillColor(officeColor);
+    officeMarker_.setOutlineThickness(2.f);
+    officeMarker_.setOutlineColor(officeFrameColor);
+
+    centerText(officeLabel_, officePosition + mapButtonSize / 2.f);
 }
 
 void CameraScreen::setSelectedCamera(ECamera camera)
@@ -109,6 +122,8 @@ void CameraScreen::draw(sf::RenderTarget& target) const
     target.draw(cameraName_);
     target.draw(animatronicsText_);
     buttons_.draw(target);
+    target.draw(officeMarker_);
+    target.draw(officeLabel_);
 }
 
 void CameraScreen::setAnimatronics(const std::vector<EAnimatronicType>& animatronics)
