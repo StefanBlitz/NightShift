@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <functional>
 #include <vector>
+#include <optional>
 
 #include <SFML/Graphics.hpp>
 
@@ -20,7 +21,12 @@ struct OfficeBackground
     const sf::Texture& leftDoor;
     const sf::Texture& rightDoor;
     const sf::Texture& powerOut;
+    const sf::Texture& frankAtDoor;
+    const sf::Texture& bartAtDoor;
+    const sf::Texture& chikiAtDoor;
+    const sf::Texture& ferretAtDoor;
 };
+
 
 struct OfficeActions
 {
@@ -49,17 +55,21 @@ private:
         sf::RectangleShape doorway;
         bool closed = false;
         bool lightOn = false;
+        std::optional<EAnimatronicType> visitor;
     };
 
     static std::size_t indexOf(ESide side);
     static void refreshDoor(DoorView& door);
 
     void refreshBackground();
+    const sf::Texture& sideTexture(std::size_t index, const sf::Texture& litTexture) const;
 
     const sf::Texture* normalTexture_;
     const sf::Texture* leftLightTexture_;
     const sf::Texture* rightLightTexture_;
     const sf::Texture* powerOutTexture_;
+    std::array<const sf::Texture*, 4> visitorTextures_; 
+    
 
     sf::Sprite leftHalf_;
     sf::Sprite rightHalf_;
@@ -67,7 +77,7 @@ private:
     sf::Sprite rightDoor_;
 
     std::array<DoorView, 2> doors_;
-    std::array<sf::Text, 2> doorVisitors_;
+    
     ButtonGroup buttons_;
 
     bool powerOut_ = false;

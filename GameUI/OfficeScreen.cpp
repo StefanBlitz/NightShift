@@ -1,5 +1,4 @@
 #include "OfficeScreen.h"
-#include "UiHelpers.h"
 
 #include <utility>
 
@@ -19,9 +18,6 @@ namespace
     const sf::Vector2f monitorPosition(760.f, 930.f);
     const sf::Vector2f monitorSize(400.f, 80.f);
 
-    constexpr unsigned visitorSize = 48;
-    const sf::Color visitorColor(200, 30, 30);
-
     const sf::Vector2f screenSize(1920.f, 1080.f);
 
     constexpr float leftDoorTextureX = 55.f;
@@ -33,11 +29,12 @@ OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& backgro
     , leftLightTexture_(&background.leftLight)
     , rightLightTexture_(&background.rightLight)
     , powerOutTexture_(&background.powerOut)
+    , visitorTextures_{ &background.frankAtDoor, &background.bartAtDoor,
+                        &background.chikiAtDoor, &background.ferretAtDoor }
     , leftHalf_(background.normal)
     , rightHalf_(background.normal)
     , leftDoor_(background.leftDoor)
-    , rightDoor_(background.rightDoor)
-    , doorVisitors_{ sf::Text(font, "", visitorSize), sf::Text(font, "", visitorSize) }
+    , rightDoor_(background.rightDoor) 
 {
     const sf::Vector2i textureSize(background.normal.getSize());
     const int halfWidth = textureSize.x / 2;
@@ -63,7 +60,7 @@ OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& backgro
         doors_[i].doorway.setOutlineThickness(doorwayOutline);
         doors_[i].doorway.setOutlineColor(doorwayFrameColor);
         refreshDoor(doors_[i]);
-        doorVisitors_[i].setFillColor(visitorColor);
+        
     }
 
     for (ESide side : { ESide::Left, ESide::Right })
@@ -102,8 +99,22 @@ void OfficeScreen::refreshBackground()
         rightHalf_.setTexture(*powerOutTexture_);
         return;
     }
-    leftHalf_.setTexture(doors_[0].lightOn ? *leftLightTexture_ : *normalTexture_);
-    rightHalf_.setTexture(doors_[1].lightOn ? *rightLightTexture_ : *normalTexture_);
+    leftHalf_.setTexture(sideTexture(0, *leftLightTexture_));
+    rightHalf_.setTexture(sideTexture(1, *rightLightTexture_));
+}
+
+const sf::Texture& OfficeScreen::sideTexture(std::size_t index, const sf::Texture& litTexture) const
+{
+    const DoorView& door = doors_[index];
+    if (!door.lightOn)
+    {
+        return *normalTexture_;
+    }
+    if (door.visitor)
+    {
+        return *visitorTextures_[static_cast<std::size_t>(*door.visitor)];
+    }
+    return litTexture;
 }
 
 void OfficeScreen::refreshDoor(DoorView& door)
@@ -154,19 +165,14 @@ void OfficeScreen::draw(sf::RenderTarget& target) const
     {
         target.draw(rightDoor_);
     }
-
-    for (const auto& visitor : doorVisitors_)
-    {
-        target.draw(visitor);
-    }
     buttons_.draw(target);
 }
 
 void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics)
 {
     const std::size_t index = indexOf(side);
-    doorVisitors_[index].setString(animatronicNames(animatronics));
-    centerText(doorVisitors_[index], doorwayPositions[index] + doorwaySize / 2.f);
+    doors_[index].visitor = animatronics.empty() ? std::nullopt : std::optional(animatronics.front());
+    refreshBackground();
 }
 
 void OfficeScreen::setPowerOut(bool powerOut)
