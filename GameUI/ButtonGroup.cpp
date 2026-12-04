@@ -2,9 +2,9 @@
 
 #include <utility>
 
-std::size_t ButtonGroup::add(Button button, std::function<void()> action)
+std::size_t ButtonGroup::add(Button button, std::function<void()> action, std::function<void()> releaseAction)
 {
-    entries_.push_back({ std::move(button), std::move(action) });
+    entries_.push_back({ std::move(button), std::move(action), std::move(releaseAction) });
     return entries_.size() - 1;
 }
 
@@ -31,13 +31,32 @@ void ButtonGroup::handleEvent(const sf::Event& event)
         }
 
         const sf::Vector2f point(pressed->position);
-        for (auto& entry : entries_)
+        for (std::size_t i = 0; i < entries_.size(); ++i)
         {
-            if (entry.button.isEnabled() && entry.button.contains(point) && entry.action)
+            Entry& entry = entries_[i];
+            if (entry.button.isEnabled() && entry.button.contains(point))
             {
-                entry.action();
+                pressedIndex_ = i;
+                if (entry.action)
+                {
+                    entry.action();
+                }
                 return;
             }
+        }
+    }
+    else if (const auto* released = event.getIf<sf::Event::MouseButtonReleased>())
+    {
+        if (released->button != sf::Mouse::Button::Left || !pressedIndex_)
+        {
+            return;
+        }
+
+        const std::size_t index = *pressedIndex_;
+        pressedIndex_.reset();
+        if (entries_[index].releaseAction)
+        {
+            entries_[index].releaseAction();
         }
     }
 }

@@ -76,7 +76,14 @@ OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& backgro
         buttons_.add(Button(font, "Door", doorButtonPosition, sideButtonSize),
             [toggle = actions.toggleDoor, side] { if (toggle) toggle(side); });
         buttons_.add(Button(font, "Light", lightButtonPosition, sideButtonSize),
-            [toggle = actions.toggleLight, side] { if (toggle) toggle(side); });
+            [this, toggle = actions.toggleLight, side]
+            {
+                if (toggle && !doors_[indexOf(side)].lightOn) toggle(side);
+            },
+            [this, toggle = actions.toggleLight, side]
+            {
+                if (toggle && doors_[indexOf(side)].lightOn) toggle(side);
+            });
     }
 
     buttons_.add(Button(font, "Monitor", monitorPosition, monitorSize), std::move(actions.toggleMonitor));

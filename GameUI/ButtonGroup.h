@@ -3,13 +3,13 @@
 #include <cstddef>
 #include <functional>
 #include <vector>
-
+#include <optional>
 #include "Button.h"
 
 class ButtonGroup
 {
 public:
-    std::size_t add(Button button, std::function<void()> action);
+    std::size_t add(Button button, std::function<void()> action, std::function<void()> releaseAction = nullptr);
     Button& at(std::size_t index);
 
     void handleEvent(const sf::Event& event);
@@ -21,7 +21,9 @@ private:
     {
         Button button;
         std::function<void()> action;
+        std::function<void()> releaseAction;
     };
 
     std::vector<Entry> entries_;
+    std::optional<std::size_t> pressedIndex_;
 };
