@@ -19,6 +19,7 @@ struct OfficeBackground
     const sf::Texture& rightLight;
     const sf::Texture& leftDoor;
     const sf::Texture& rightDoor;
+    const sf::Texture& powerOut;
 };
 
 struct OfficeActions
@@ -58,6 +59,8 @@ private:
     const sf::Texture* normalTexture_;
     const sf::Texture* leftLightTexture_;
     const sf::Texture* rightLightTexture_;
+    const sf::Texture* powerOutTexture_;
+
     sf::Sprite leftHalf_;
     sf::Sprite rightHalf_;
     sf::Sprite leftDoor_;
@@ -66,7 +69,7 @@ private:
     std::array<DoorView, 2> doors_;
     std::array<sf::Text, 2> doorVisitors_;
     ButtonGroup buttons_;
-    sf::RectangleShape darkness_;
+
     bool powerOut_ = false;
 
 };

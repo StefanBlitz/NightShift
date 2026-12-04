@@ -123,11 +123,12 @@ int main()
         officeActions.toggleMonitor = [&game] { game->toggleMonitor(); };
 
         OfficeBackground officeBackground{
-            resources.getTexture("office_bg.png"),
-            resources.getTexture("office_left_light.png"),
-            resources.getTexture("office_right_light.png"),
-            resources.getTexture("door_left.png"),
-            resources.getTexture("door_right.png") };
+     resources.getTexture("office_bg.png"),
+     resources.getTexture("office_left_light.png"),
+     resources.getTexture("office_right_light.png"),
+     resources.getTexture("door_left.png"),
+     resources.getTexture("door_right.png"),
+     resources.getTexture("office_darkness.png") };
 
         OfficeScreen office(font, officeBackground, std::move(officeActions));
 

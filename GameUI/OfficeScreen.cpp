@@ -23,7 +23,6 @@ namespace
     const sf::Color visitorColor(200, 30, 30);
 
     const sf::Vector2f screenSize(1920.f, 1080.f);
-    const sf::Color darknessColor(0, 0, 0, 220);
 
     constexpr float leftDoorTextureX = 55.f;
     constexpr float rightDoorTextureX = 1285.f;
@@ -33,6 +32,7 @@ OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& backgro
     : normalTexture_(&background.normal)
     , leftLightTexture_(&background.leftLight)
     , rightLightTexture_(&background.rightLight)
+    , powerOutTexture_(&background.powerOut)
     , leftHalf_(background.normal)
     , rightHalf_(background.normal)
     , leftDoor_(background.leftDoor)
@@ -87,9 +87,6 @@ OfficeScreen::OfficeScreen(const sf::Font& font, const OfficeBackground& backgro
     }
 
     buttons_.add(Button(font, "Monitor", monitorPosition, monitorSize), std::move(actions.toggleMonitor));
-
-    darkness_.setSize(screenSize);
-    darkness_.setFillColor(darknessColor);
 }
 
 std::size_t OfficeScreen::indexOf(ESide side)
@@ -99,6 +96,12 @@ std::size_t OfficeScreen::indexOf(ESide side)
 
 void OfficeScreen::refreshBackground()
 {
+    if (powerOut_)
+    {
+        leftHalf_.setTexture(*powerOutTexture_);
+        rightHalf_.setTexture(*powerOutTexture_);
+        return;
+    }
     leftHalf_.setTexture(doors_[0].lightOn ? *leftLightTexture_ : *normalTexture_);
     rightHalf_.setTexture(doors_[1].lightOn ? *rightLightTexture_ : *normalTexture_);
 }
@@ -152,20 +155,11 @@ void OfficeScreen::draw(sf::RenderTarget& target) const
         target.draw(rightDoor_);
     }
 
-    //for (const auto& door : doors_)
-    //{
-       // target.draw(door.doorway);
-    //}
     for (const auto& visitor : doorVisitors_)
     {
         target.draw(visitor);
     }
     buttons_.draw(target);
-
-    if (powerOut_)
-    {
-        target.draw(darkness_);
-    }
 }
 
 void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatronicType>& animatronics)
@@ -178,4 +172,5 @@ void OfficeScreen::setAnimatronicsAtDoor(ESide side, const std::vector<EAnimatro
 void OfficeScreen::setPowerOut(bool powerOut)
 {
     powerOut_ = powerOut;
+    refreshBackground();
 }
