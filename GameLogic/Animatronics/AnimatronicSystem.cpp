@@ -2,6 +2,7 @@
 #include "AnimatronicSystem.h"
 
 #include <cstddef>
+#include <algorithm>
 
 #include "AnimatronicConfig.h"
 #include "DashWhenUnwatchedBehavior.h"
@@ -192,7 +193,8 @@ void AnimatronicSystem::moveTowardDoor(Animatronic& animatronic, IAnimatronicMov
         return;
     }
 
-    const int chosenIndex = randomGenerator_->nextInt(0, static_cast<int>(options.size()) - 1);
+    const int lastIndex = static_cast<int>(options.size()) - 1;
+    const int chosenIndex = std::clamp(randomGenerator_->nextInt(0, lastIndex), 0, lastIndex);
     const ERoom from = animatronic.getRoom();
     if (animatronic.moveTo(options[static_cast<std::size_t>(chosenIndex)]))
     {
