@@ -1,16 +1,20 @@
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <functional>
+#include <vector>
 
 #include <SFML/Graphics.hpp>
 
 #include "AnimatronicEnums.h"
 #include "IScreen.h"
+#include "ResourceManager.h"
 
 class JumpscareScreen : public IScreen
 {
 public:
-    JumpscareScreen(const sf::Font& font, std::function<void()> onFinished);
+    JumpscareScreen(ResourceManager& resources, std::function<void()> onFinished);
 
     void start(EAnimatronicType attacker);
 
@@ -19,8 +23,14 @@ public:
     void draw(sf::RenderTarget& target) const override;
 
 private:
-    sf::RectangleShape background_;
-    sf::Text attackerName_;
+    using Frames = std::vector<const sf::Texture*>;
+
+    static std::array<Frames, 4> loadFrames(ResourceManager& resources);
+    void showFrame(std::size_t index);
+
+    std::array<Frames, 4> frames_; // same order as EAnimatronicType
+    sf::Sprite sprite_;
+    const Frames* currentFrames_ = nullptr;
     double elapsedSeconds_ = 0.0;
     bool finished_ = true;
     std::function<void()> onFinished_;

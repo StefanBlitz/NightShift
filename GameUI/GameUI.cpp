@@ -156,7 +156,7 @@ int main()
         MessageScreen gameWon(font, "YOU SURVIVED", "All nights completed", {
             { "Main Menu", returnToMenu } });
 
-        JumpscareScreen jumpscare(font, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
+        JumpscareScreen jumpscare(resources, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
 
 
         ObserverCallbacks observerCallbacks;
