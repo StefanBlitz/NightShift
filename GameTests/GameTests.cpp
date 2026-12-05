@@ -266,6 +266,9 @@ TEST_F(GameObserverTest, ContinueGameAdvancesNightAndReturnToMenuResetsState)
     EXPECT_EQ(game->getNight(), 2);
     EXPECT_EQ(game->getPowerPercent(), 100);
 
+    EXPECT_CALL(*observer, onGameStateChanged(EGameState::Paused)).Times(1);
+    game->pause();
+
     EXPECT_CALL(*observer, onGameStateChanged(EGameState::MainMenu)).Times(1);
     game->returnToMenu();
     EXPECT_EQ(game->getState(), EGameState::MainMenu);
