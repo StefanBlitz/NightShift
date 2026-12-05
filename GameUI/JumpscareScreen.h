@@ -26,12 +26,17 @@ private:
     using Frames = std::vector<const sf::Texture*>;
 
     static std::array<Frames, 4> loadFrames(ResourceManager& resources);
+    static Frames loadNoiseFrames(ResourceManager& resources);
+    static void fitToScreen(sf::Sprite& sprite, const sf::Texture& texture);
     void showFrame(std::size_t index);
 
     std::array<Frames, 4> frames_; // same order as EAnimatronicType
+    Frames noiseFrames_;
     sf::Sprite sprite_;
+    sf::Sprite noiseSprite_;
     const Frames* currentFrames_ = nullptr;
     double elapsedSeconds_ = 0.0;
+    bool showingNoise_ = false;
     bool finished_ = true;
     std::function<void()> onFinished_;
 };

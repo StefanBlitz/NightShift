@@ -6,6 +6,9 @@
 namespace
 {
     constexpr double framesPerSecond = 12.0;
+    constexpr int noiseFrameCount = 8;
+    constexpr double noiseFramesPerSecond = 24.0;
+    constexpr double noiseDurationSeconds = 1.5;
     const sf::Vector2f screenSize(1920.f, 1080.f);
 
     struct FrameSet
@@ -42,21 +45,40 @@ std::array<JumpscareScreen::Frames, 4> JumpscareScreen::loadFrames(ResourceManag
     return frames;
 }
 
+JumpscareScreen::Frames JumpscareScreen::loadNoiseFrames(ResourceManager& resources)
+{
+    Frames frames;
+    for (int i = 0; i < noiseFrameCount; ++i)
+    {
+        frames.push_back(&resources.getTexture("noise/noise_" + std::to_string(i) + ".png"));
+    }
+    return frames;
+}
+
+void JumpscareScreen::fitToScreen(sf::Sprite& sprite, const sf::Texture& texture)
+{
+    const sf::Vector2f textureSize(texture.getSize());
+    const float scale = screenSize.y / textureSize.y;
+    sprite.setScale({ scale, scale });
+    sprite.setPosition({ (screenSize.x - textureSize.x * scale) / 2.f, 0.f });
+}
+
 JumpscareScreen::JumpscareScreen(ResourceManager& resources, std::function<void()> onFinished)
     : frames_(loadFrames(resources))
+    , noiseFrames_(loadNoiseFrames(resources))
     , sprite_(*frames_[0][0])
+    , noiseSprite_(*noiseFrames_[0])
     , onFinished_(std::move(onFinished))
 {
-    const sf::Vector2f textureSize(frames_[0][0]->getSize());
-    const float scale = screenSize.y / textureSize.y;
-    sprite_.setScale({ scale, scale });
-    sprite_.setPosition({ (screenSize.x - textureSize.x * scale) / 2.f, 0.f });
+    fitToScreen(sprite_, *frames_[0][0]);
+    fitToScreen(noiseSprite_, *noiseFrames_[0]);
 }
 
 void JumpscareScreen::start(EAnimatronicType attacker)
 {
     currentFrames_ = &frames_[static_cast<std::size_t>(attacker)];
     elapsedSeconds_ = 0.0;
+    showingNoise_ = false;
     finished_ = false;
     showFrame(0);
 }
@@ -77,21 +99,31 @@ void JumpscareScreen::update(double deltaSeconds)
     }
 
     elapsedSeconds_ += deltaSeconds;
-    const double durationSeconds = currentFrames_->size() / framesPerSecond;
-    if (elapsedSeconds_ >= durationSeconds)
+
+    const double jumpscareSeconds = currentFrames_->size() / framesPerSecond;
+    if (elapsedSeconds_ < jumpscareSeconds)
     {
-        finished_ = true;
-        if (onFinished_)
-        {
-            onFinished_();
-        }
+        showFrame(static_cast<std::size_t>(elapsedSeconds_ * framesPerSecond));
         return;
     }
 
-    showFrame(static_cast<std::size_t>(elapsedSeconds_ * framesPerSecond));
+    const double noiseSeconds = elapsedSeconds_ - jumpscareSeconds;
+    if (noiseSeconds < noiseDurationSeconds)
+    {
+        showingNoise_ = true;
+        const std::size_t noiseFrame = static_cast<std::size_t>(noiseSeconds * noiseFramesPerSecond) % noiseFrames_.size();
+        noiseSprite_.setTexture(*noiseFrames_[noiseFrame]);
+        return;
+    }
+
+    finished_ = true;
+    if (onFinished_)
+    {
+        onFinished_();
+    }
 }
 
 void JumpscareScreen::draw(sf::RenderTarget& target) const
 {
-    target.draw(sprite_);
+    target.draw(showingNoise_ ? noiseSprite_ : sprite_);
 }
