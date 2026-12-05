@@ -156,7 +156,17 @@ int main()
         MessageScreen gameWon(font, "YOU SURVIVED", "All nights completed", {
             { "Main Menu", returnToMenu } });
 
-        JumpscareScreen jumpscare(resources, [&activeScreen] { activeScreen = EUiScreen::GameOver; });
+        JumpscareScreen jumpscare(resources,
+            [&]
+            {
+                audio.stopSounds();
+                audio.playSound(resources.getSoundBuffer("static_sound.mp3"));
+            },
+            [&]
+            {
+                audio.stopSounds();
+                activeScreen = EUiScreen::GameOver;
+            });
 
 
         ObserverCallbacks observerCallbacks;
@@ -196,6 +206,7 @@ int main()
 
         observerCallbacks.attacked = [&](EAnimatronicType type)
             {
+                audio.playSound(resources.getSoundBuffer("jumpscare_sound.wav"));
                 jumpscare.start(type);
                 activeScreen = EUiScreen::Jumpscare;
             };

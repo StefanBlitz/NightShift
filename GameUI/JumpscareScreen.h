@@ -14,7 +14,7 @@
 class JumpscareScreen : public IScreen
 {
 public:
-    JumpscareScreen(ResourceManager& resources, std::function<void()> onFinished);
+    JumpscareScreen(ResourceManager& resources, std::function<void()> onNoiseStarted, std::function<void()> onFinished);
 
     void start(EAnimatronicType attacker);
 
@@ -38,5 +38,6 @@ private:
     double elapsedSeconds_ = 0.0;
     bool showingNoise_ = false;
     bool finished_ = true;
+    std::function<void()> onNoiseStarted_;
     std::function<void()> onFinished_;
 };

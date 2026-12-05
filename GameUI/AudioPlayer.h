@@ -19,6 +19,7 @@ public:
     void stopMusic();
 
     void playSound(const sf::SoundBuffer& buffer);
+    void stopSounds();
 
     void setVolume(int percent);
     int getVolume() const;

@@ -61,3 +61,8 @@ void AudioPlayer::playSound(const sf::SoundBuffer& buffer)
     sound.setVolume(static_cast<float>(volumePercent_));
     sound.play();
 }
+
+void AudioPlayer::stopSounds()
+{
+    sounds_.clear();
+}

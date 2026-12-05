@@ -63,11 +63,12 @@ void JumpscareScreen::fitToScreen(sf::Sprite& sprite, const sf::Texture& texture
     sprite.setPosition({ (screenSize.x - textureSize.x * scale) / 2.f, 0.f });
 }
 
-JumpscareScreen::JumpscareScreen(ResourceManager& resources, std::function<void()> onFinished)
+JumpscareScreen::JumpscareScreen(ResourceManager& resources, std::function<void()> onNoiseStarted, std::function<void()> onFinished)
     : frames_(loadFrames(resources))
     , noiseFrames_(loadNoiseFrames(resources))
     , sprite_(*frames_[0][0])
     , noiseSprite_(*noiseFrames_[0])
+    , onNoiseStarted_(std::move(onNoiseStarted))
     , onFinished_(std::move(onFinished))
 {
     fitToScreen(sprite_, *frames_[0][0]);
@@ -110,7 +111,14 @@ void JumpscareScreen::update(double deltaSeconds)
     const double noiseSeconds = elapsedSeconds_ - jumpscareSeconds;
     if (noiseSeconds < noiseDurationSeconds)
     {
-        showingNoise_ = true;
+        if (!showingNoise_)
+        {
+            showingNoise_ = true;
+            if (onNoiseStarted_)
+            {
+                onNoiseStarted_();
+            }
+        }
         const std::size_t noiseFrame = static_cast<std::size_t>(noiseSeconds * noiseFramesPerSecond) % noiseFrames_.size();
         noiseSprite_.setTexture(*noiseFrames_[noiseFrame]);
         return;
