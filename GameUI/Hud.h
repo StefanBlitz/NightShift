@@ -1,7 +1,8 @@
 #pragma once
 
-#include <SFML/Graphics.hpp>
 #include <array>
+
+#include <SFML/Graphics.hpp>
 
 class Hud
 {

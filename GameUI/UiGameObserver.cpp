@@ -1,13 +1,9 @@
 #include "UiGameObserver.h"
+
+#include <cstddef>
 #include <utility>
 
-namespace
-{
-    std::size_t indexOf(ESide side)
-    {
-        return side == ESide::Left ? 0 : 1;
-    }
-}
+#include "UiHelpers.h"
 
 UiGameObserver::UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office, CameraScreen& cameras,
     ObserverCallbacks callbacks)
@@ -17,6 +13,14 @@ UiGameObserver::UiGameObserver(const IGame& game, Hud& hud, OfficeScreen& office
     , cameras_(cameras)
     , callbacks_(std::move(callbacks))
 {}
+
+void UiGameObserver::onGameStateChanged(EGameState state)
+{
+    if (callbacks_.stateChanged)
+    {
+        callbacks_.stateChanged(state);
+    }
+}
 
 void UiGameObserver::onNightStarted(int night)
 {
@@ -35,14 +39,6 @@ void UiGameObserver::onPowerChanged(int percent)
     hud_.setPower(percent);
 }
 
-void UiGameObserver::onGameStateChanged(EGameState state)
-{
-    if (callbacks_.stateChanged)
-    {
-        callbacks_.stateChanged(state);
-    }
-}
-
 void UiGameObserver::onPowerOutage()
 {
     office_.setPowerOut(true);
@@ -50,7 +46,7 @@ void UiGameObserver::onPowerOutage()
 
 void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
 {
-    doorsClosed_[indexOf(side)] = state == EDoorState::Closed;
+    doorsClosed_[sideIndex(side)] = state == EDoorState::Closed;
     refreshUsage();
     office_.setDoor(side, state);
     if (callbacks_.playSound)
@@ -61,7 +57,7 @@ void UiGameObserver::onDoorChanged(ESide side, EDoorState state)
 
 void UiGameObserver::onLightChanged(ESide side, ELightState state)
 {
-    lightsOn_[indexOf(side)] = state == ELightState::On;
+    lightsOn_[sideIndex(side)] = state == ELightState::On;
     refreshUsage();
     office_.setLight(side, state);
     refreshAnimatronics();
@@ -106,7 +102,7 @@ void UiGameObserver::refreshAnimatronics()
 void UiGameObserver::refreshUsage()
 {
     int bars = 1;
-    for (std::size_t i = 0; i < 2; ++i)
+    for (std::size_t i = 0; i < doorsClosed_.size(); ++i)
     {
         bars += doorsClosed_[i] ? 1 : 0;
         bars += lightsOn_[i] ? 1 : 0;

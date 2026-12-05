@@ -61,9 +61,6 @@
     <ClInclude Include="UiHelpers.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="IScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Button.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -96,6 +93,9 @@
     </ClInclude>
     <ClInclude Include="UiGameObserver.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IScreen.h">
+      <Filter>Screens</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

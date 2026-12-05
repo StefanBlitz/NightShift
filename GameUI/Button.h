@@ -13,10 +13,10 @@ public:
     void setHovered(bool hovered);
     void setEnabled(bool enabled);
     bool isEnabled() const;
+    void setLabel(const std::string& label);
 
     void draw(sf::RenderTarget& target) const;
 
-    void setLabel(const std::string& label);
 private:
     void refreshColors();
 

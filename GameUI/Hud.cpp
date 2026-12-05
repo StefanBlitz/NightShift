@@ -1,5 +1,7 @@
 #include "Hud.h"
 
+#include <algorithm>
+#include <cstddef>
 #include <string>
 
 namespace
@@ -28,10 +30,8 @@ Hud::Hud(const sf::Font& font)
     hourText_.setPosition(hourPosition);
     nightText_.setPosition(nightPosition);
     powerText_.setPosition(powerPosition);
-
-    setHour(0);
-
     usageText_.setPosition(usagePosition);
+
     for (std::size_t i = 0; i < usageBars_.size(); ++i)
     {
         usageBars_[i].setSize(barSize);
@@ -39,6 +39,7 @@ Hud::Hud(const sf::Font& font)
         usageBars_[i].setPosition(firstBarPosition + sf::Vector2f(static_cast<float>(i) * (barSize.x + barGap), 0.f));
     }
 
+    setHour(0);
     setNight(1);
     setPower(100);
 }
@@ -59,6 +60,11 @@ void Hud::setPower(int percent)
     powerText_.setString("Power: " + std::to_string(percent) + "%");
 }
 
+void Hud::setUsage(int bars)
+{
+    usage_ = std::clamp(bars, 0, static_cast<int>(usageBars_.size()));
+}
+
 void Hud::draw(sf::RenderTarget& target) const
 {
     target.draw(hourText_);
@@ -70,9 +76,4 @@ void Hud::draw(sf::RenderTarget& target) const
     {
         target.draw(usageBars_[i]);
     }
-}
-
-void Hud::setUsage(int bars)
-{
-    usage_ = std::clamp(bars, 0, static_cast<int>(usageBars_.size()));
 }

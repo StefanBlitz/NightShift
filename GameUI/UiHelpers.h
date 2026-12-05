@@ -1,11 +1,21 @@
 #pragma once
 
-#include <SFML/Graphics/Text.hpp>
-
+#include <cstddef>
 #include <string>
 #include <vector>
 
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/System/Vector2.hpp>
+
 #include "AnimatronicEnums.h"
+#include "GameEnums.h"
+
+inline const sf::Vector2f screenSize(1920.f, 1080.f);
+
+inline std::size_t sideIndex(ESide side)
+{
+    return side == ESide::Left ? 0 : 1;
+}
 
 inline void centerText(sf::Text& text, sf::Vector2f center)
 {

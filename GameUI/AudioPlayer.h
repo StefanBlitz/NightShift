@@ -1,12 +1,10 @@
 #pragma once
 
 #include <filesystem>
+#include <list>
 #include <string>
 
 #include <SFML/Audio/Music.hpp>
-
-#include <list>
-
 #include <SFML/Audio/Sound.hpp>
 #include <SFML/Audio/SoundBuffer.hpp>
 
@@ -21,14 +19,9 @@ public:
     void playSound(const sf::SoundBuffer& buffer);
     void stopSounds();
 
-    void setVolume(int percent);
-    int getVolume() const;
-
 private:
     std::filesystem::path assetsFolder_;
     sf::Music music_;
-
-    std::list<sf::Sound> sounds_;
     std::string currentMusic_;
-    int volumePercent_ = 70;
+    std::list<sf::Sound> sounds_;
 };

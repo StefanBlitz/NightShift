@@ -1,8 +1,9 @@
 #include <iostream>
+#include <memory>
+#include <optional>
+#include <string>
 
 #include <SFML/Graphics.hpp>
-#include <memory>
-#include <string>
 
 #include "GameFactory.h"
 
@@ -16,6 +17,7 @@
 #include "ResourceManager.h"
 #include "SettingsScreen.h"
 #include "UiGameObserver.h"
+#include "UiHelpers.h"
 
 enum class EUiScreen
 {
@@ -32,9 +34,6 @@ enum class EUiScreen
 
 namespace
 {
-    // --- window ---
-
-    const sf::Vector2u designSize(1920u, 1080u);
     const sf::Vector2u windowSize(1280u, 720u);
 
     void applyWindowMode(sf::RenderWindow& window, bool fullscreen)
@@ -49,10 +48,9 @@ namespace
         }
 
         window.setFramerateLimit(60);
-        window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(designSize))));
+        window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, screenSize)));
     }
 
-   
     sf::Event toViewCoordinates(const sf::Event& event, const sf::RenderWindow& window)
     {
         auto toView = [&window](sf::Vector2i pixel) { return sf::Vector2i(window.mapPixelToCoords(pixel)); };
@@ -73,7 +71,7 @@ int main()
 {
     try
     {
-        // --- resources ---
+        // --- resources and window ---
 
         ResourceManager resources("Assets");
         AudioPlayer audio("Assets");
@@ -82,13 +80,13 @@ int main()
         sf::RenderWindow window;
         applyWindowMode(window, false);
 
-        // --- game ---
+        // --- game logic ---
+
         std::unique_ptr<IGame> game = createGame();
 
         // --- navigation ---
 
         EUiScreen activeScreen = EUiScreen::Menu;
-     
 
         auto isInNight = [&activeScreen]
             {
@@ -115,24 +113,22 @@ int main()
 
         Hud hud(font);
 
-        
-
         OfficeActions officeActions;
         officeActions.toggleDoor = [&game](ESide side) { game->toggleDoor(side); };
         officeActions.toggleLight = [&game](ESide side) { game->toggleLight(side); };
         officeActions.toggleMonitor = [&game] { game->toggleMonitor(); };
 
         OfficeBackground officeBackground{
-    resources.getTexture("office_bg.png"),
-    resources.getTexture("office_left_light.png"),
-    resources.getTexture("office_right_light.png"),
-    resources.getTexture("door_left.png"),
-    resources.getTexture("door_right.png"),
-    resources.getTexture("office_darkness.png"),
-    resources.getTexture("at_door_frank.png"),
-    resources.getTexture("at_door_bart.png"),
-    resources.getTexture("at_door_chiki.png"),
-    resources.getTexture("at_door_ferret.png") };
+            resources.getTexture("office_bg.png"),
+            resources.getTexture("office_left_light.png"),
+            resources.getTexture("office_right_light.png"),
+            resources.getTexture("door_left.png"),
+            resources.getTexture("door_right.png"),
+            resources.getTexture("office_darkness.png"),
+            resources.getTexture("at_door_frank.png"),
+            resources.getTexture("at_door_bart.png"),
+            resources.getTexture("at_door_chiki.png"),
+            resources.getTexture("at_door_ferret.png") };
 
         OfficeScreen office(font, officeBackground, std::move(officeActions));
 
@@ -140,7 +136,7 @@ int main()
             [&game](ECamera camera) { game->selectCamera(camera); },
             [&game] { game->toggleMonitor(); });
 
-
+        // --- message screens ---
 
         MessageScreen pause(font, "PAUSED", "", {
             { "Resume", [&game] { game->resume(); } },
@@ -156,6 +152,8 @@ int main()
         MessageScreen gameWon(font, "YOU SURVIVED", "All nights completed", {
             { "Main Menu", returnToMenu } });
 
+        // --- jumpscare ---
+
         JumpscareScreen jumpscare(resources,
             [&]
             {
@@ -168,6 +166,7 @@ int main()
                 activeScreen = EUiScreen::GameOver;
             });
 
+        // --- observer ---
 
         ObserverCallbacks observerCallbacks;
         observerCallbacks.monitorChanged = [&activeScreen](EMonitorState state)
@@ -219,10 +218,7 @@ int main()
         auto observer = std::make_shared<UiGameObserver>(*game, hud, office, cameras, std::move(observerCallbacks));
         game->addObserver(observer);
 
-
-
-
-        // --- active screen loop ---
+        // --- main loop ---
 
         auto currentScreen = [&]() -> IScreen&
             {
@@ -241,14 +237,12 @@ int main()
                 return menu;
             };
 
-        // --- main loop --0
-
         sf::Clock clock;
-        double gameSpeed = 1.0;
+        double gameSpeed = 1.0; // F1 x1, F2 x10, F3 x30
 
         while (window.isOpen())
         {
-            // Input
+            // input
             while (const std::optional event = window.pollEvent())
             {
                 const auto* key = event->getIf<sf::Event::KeyPressed>();
@@ -261,7 +255,6 @@ int main()
                 {
                     game->pause();
                 }
-           
 #ifdef _DEBUG
                 else if (key && key->code == sf::Keyboard::Key::F1)
                 {
@@ -282,7 +275,7 @@ int main()
                 }
             }
 
-            /// music
+            // music
             if (activeScreen == EUiScreen::Menu || activeScreen == EUiScreen::Settings)
             {
                 audio.playMusic("main_menu.mp3");
@@ -296,9 +289,9 @@ int main()
                 audio.stopMusic();
             }
 
-            // updt
+            // update
             const double deltaSeconds = clock.restart().asSeconds();
-            game->update(deltaSeconds* gameSpeed);
+            game->update(deltaSeconds * gameSpeed);
             currentScreen().update(deltaSeconds);
             menu.setContinueEnabled(game->canContinue());
 

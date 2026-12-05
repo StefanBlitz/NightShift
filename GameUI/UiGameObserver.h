@@ -1,13 +1,14 @@
 #pragma once
 
+#include <array>
+#include <functional>
+#include <string>
+
+#include "CameraScreen.h"
 #include "Hud.h"
+#include "IGame.h"
 #include "IGameObserver.h"
 #include "OfficeScreen.h"
-#include <functional>
-#include "CameraScreen.h"
-#include "IGame.h"
-#include <string>
-#include <array>
 
 struct ObserverCallbacks
 {
@@ -39,17 +40,16 @@ public:
     void onAnimatronicAttacked(EAnimatronicType type) override;
 
 private:
+    void refreshAnimatronics();
+    void refreshUsage();
+
     const IGame& game_;
     Hud& hud_;
     OfficeScreen& office_;
     CameraScreen& cameras_;
     ObserverCallbacks callbacks_;
-    void refreshAnimatronics();
-
-    void refreshUsage();
 
     std::array<bool, 2> doorsClosed_{};
     std::array<bool, 2> lightsOn_{};
     bool monitorOpen_ = false;
-
 };

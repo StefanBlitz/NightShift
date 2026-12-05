@@ -4,6 +4,11 @@
 
 #include <SFML/System/Exception.hpp>
 
+namespace
+{
+    constexpr float volume = 70.f;
+}
+
 AudioPlayer::AudioPlayer(std::filesystem::path assetsFolder)
     : assetsFolder_(std::move(assetsFolder))
 {}
@@ -23,7 +28,7 @@ void AudioPlayer::playMusic(const std::string& fileName)
     }
 
     music_.setLooping(true);
-    music_.setVolume(static_cast<float>(volumePercent_));
+    music_.setVolume(volume);
     music_.play();
     currentMusic_ = fileName;
 }
@@ -34,22 +39,6 @@ void AudioPlayer::stopMusic()
     currentMusic_.clear();
 }
 
-void AudioPlayer::setVolume(int percent)
-{
-    volumePercent_ = percent;
-    music_.setVolume(static_cast<float>(volumePercent_));
-
-    for (sf::Sound& sound : sounds_)
-    {
-        sound.setVolume(static_cast<float>(volumePercent_));
-    }
-}
-
-int AudioPlayer::getVolume() const
-{
-    return volumePercent_;
-}
-
 void AudioPlayer::playSound(const sf::SoundBuffer& buffer)
 {
     sounds_.remove_if([](const sf::Sound& sound)
@@ -58,7 +47,7 @@ void AudioPlayer::playSound(const sf::SoundBuffer& buffer)
         });
 
     sf::Sound& sound = sounds_.emplace_back(buffer);
-    sound.setVolume(static_cast<float>(volumePercent_));
+    sound.setVolume(volume);
     sound.play();
 }
 

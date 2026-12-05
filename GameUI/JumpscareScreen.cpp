@@ -3,13 +3,14 @@
 #include <string>
 #include <utility>
 
+#include "UiHelpers.h"
+
 namespace
 {
     constexpr double framesPerSecond = 12.0;
     constexpr int noiseFrameCount = 8;
     constexpr double noiseFramesPerSecond = 24.0;
     constexpr double noiseDurationSeconds = 1.5;
-    const sf::Vector2f screenSize(1920.f, 1080.f);
 
     struct FrameSet
     {

@@ -3,15 +3,15 @@
 #include <array>
 #include <cstddef>
 #include <functional>
-#include <vector>
 #include <optional>
+#include <vector>
 
 #include <SFML/Graphics.hpp>
 
+#include "AnimatronicEnums.h"
 #include "ButtonGroup.h"
 #include "GameEnums.h"
 #include "IScreen.h"
-#include "AnimatronicEnums.h"
 
 struct OfficeBackground
 {
@@ -26,7 +26,6 @@ struct OfficeBackground
     const sf::Texture& chikiAtDoor;
     const sf::Texture& ferretAtDoor;
 };
-
 
 struct OfficeActions
 {
@@ -52,14 +51,10 @@ public:
 private:
     struct DoorView
     {
-        sf::RectangleShape doorway;
         bool closed = false;
         bool lightOn = false;
         std::optional<EAnimatronicType> visitor;
     };
-
-    static std::size_t indexOf(ESide side);
-    static void refreshDoor(DoorView& door);
 
     void refreshBackground();
     const sf::Texture& sideTexture(std::size_t index, const sf::Texture& litTexture) const;
@@ -68,8 +63,7 @@ private:
     const sf::Texture* leftLightTexture_;
     const sf::Texture* rightLightTexture_;
     const sf::Texture* powerOutTexture_;
-    std::array<const sf::Texture*, 4> visitorTextures_; 
-    
+    std::array<const sf::Texture*, 4> visitorTextures_; // la fel ca in EAnimatronicType
 
     sf::Sprite leftHalf_;
     sf::Sprite rightHalf_;
@@ -77,9 +71,6 @@ private:
     sf::Sprite rightDoor_;
 
     std::array<DoorView, 2> doors_;
-    
     ButtonGroup buttons_;
-
     bool powerOut_ = false;
-
 };
